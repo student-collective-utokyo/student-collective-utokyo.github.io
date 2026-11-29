@@ -157,8 +157,11 @@ body.list #pg{display:none}
 
 <style>
 /* ---- 受付 ---- */
-.op-logos{position:absolute;left:96px;bottom:44px;display:flex;align-items:center;gap:28px}
-.op-logos img{height:72px;width:auto;display:block}
+.op-logos{position:absolute;left:96px;bottom:24px;display:flex;align-items:center;gap:30px}
+/* 2つのロゴの「見えている大きさ」をそろえる（OpenAIの原本は周りの余白が広いので、表示枠を大きくして余白分を詰める） */
+.op-logos img{display:block}
+.op-logos .lg-b{width:126px;height:126px;margin:-31px}
+.op-logos .lg-u{width:69px;height:69px}
 .op-qrc .op-qimg{width:300px;height:300px;display:block;image-rendering:pixelated;border-radius:6px}
 .op-qrc .op-qu{font-size:20px;font-weight:700;color:#55535F;margin-top:6px;font-variant-numeric:tabular-nums}
 .op-ttl{position:absolute;left:96px;top:66px;font-size:64px;font-weight:700;letter-spacing:.01em;color:#fff}
@@ -260,7 +263,7 @@ body.list #pg{display:none}
   </div>
   <div class="qr3" style="left:760px;top:166px"><span class="now"><b>1</b>入場</span><i></i><span class=""><b>2</b>Studio Session</span><i></i><span class=""><b>3</b>退場</span></div>
   <div class="op-hint" data-a="1100"><span class="op-up"><i class="ic" data-i="arrow"></i></span>スマホのカメラで読み取ってください</div>
-  <div class="op-logos" data-a="1200"><img src="img/blossom-white.svg" alt="OpenAI"><img src="img/utokyo-ginkgo.png" alt="東京大学"></div>
+  <div class="op-logos" data-a="1200"><img class="lg-b" src="img/blossom-white.svg" alt="OpenAI"><img class="lg-u" src="img/utokyo-ginkgo.png" alt="東京大学"></div>
   <aside class="note">【受付・开场前一直挂着】
 （前嵩西）始まるまでに、右のQRからチェックインをお願いします。
 Codexをまだ入れていない人は、左の手順で入れて、ログインしておいてください。
@@ -293,7 +296,7 @@ LINEの友だち追加も、今のうちにどうぞ。
     <div class="op-nd op-kid op-k2"><div><i class="ic" data-i="pen"></i></div></div>
     <div class="op-nd op-kid op-k3"><div><i class="ic" data-i="check"></i></div></div>
   </div>
-  <div class="op-logos" data-a="1500"><img src="img/blossom-white.svg" alt="OpenAI"><img src="img/utokyo-ginkgo.png" alt="東京大学"></div>
+  <div class="op-logos" data-a="1500"><img class="lg-b" src="img/blossom-white.svg" alt="OpenAI"><img class="lg-u" src="img/utokyo-ginkgo.png" alt="東京大学"></div>
   <aside class="note">【表紙】
 （前嵩西）みなさん、こんばんは。OpenAI Student Collective at 東京大学、第3回ワークショップを始めます。
 今日のテーマは、「AIに、チームで働いてもらう」です。Codexで、エージェントとPluginを使ってみます。
