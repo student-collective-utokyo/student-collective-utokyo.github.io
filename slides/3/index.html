@@ -9,7 +9,7 @@
 /* ===== 共通（エンジン） ===== */
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0d1512;overflow:hidden}
-body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:#181724;font-feature-settings:"palt"}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:#181724;font-feature-settings:"palt";word-break:auto-phrase}
 #fit{position:absolute;left:50%;top:50%;width:1600px;height:900px}
 #deck{position:absolute;inset:0;overflow:hidden;cursor:pointer;user-select:none;background:#F4F2EC}
 .sl{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease;background-position:center;background-size:cover}
@@ -172,7 +172,7 @@ body.list #pg{display:none}
 .op-step b em{font-style:normal;color:#1F9D57;font-size:34px}
 .op-step p{font-size:22px;line-height:1.55;color:#55535F;margin-top:4px}
 .op-step p + p{margin-top:0}
-.op-wifi{position:absolute;left:96px;top:716px;width:620px;height:78px;border-radius:22px;background:#123A2C;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;gap:16px;padding:0 30px}
+.op-wifi{position:absolute;left:96px;top:716px;min-width:620px;width:max-content;white-space:nowrap;height:78px;border-radius:22px;background:#123A2C;color:#fff;font-size:30px;font-weight:700;display:flex;align-items:center;gap:16px;padding:0 30px}
 .op-wifi .ic{width:36px;height:36px;color:#7ED3A2}
 .op-wifi span{color:#CFEEDB}
 .op-qrc{position:absolute;top:232px;width:360px;height:470px;padding:30px;display:flex;flex-direction:column;align-items:center}
@@ -210,7 +210,7 @@ body.list #pg{display:none}
 .op-k1 > div{animation-delay:-.9s}.op-k2 > div{animation-delay:-2.1s}.op-k3 > div{animation-delay:-3s}
 
 /* ---- Collectiveと2人 ---- */
-.op-ab{position:absolute;left:96px;top:226px;width:1400px;font-size:32px;line-height:1.6;color:#55535F}
+.op-ab{position:absolute;left:96px;top:226px;width:1400px;font-size:31px;line-height:1.6;color:#55535F}
 .op-mem{position:absolute;top:380px;width:680px;height:300px;display:flex;align-items:center;gap:44px;padding:0 50px}
 .op-m1{left:96px}.op-m2{left:824px}
 .op-ph{position:relative;width:200px;height:200px;flex:none}
@@ -308,7 +308,7 @@ LINEの友だち追加も、今のうちにどうぞ。
   <div class="glowbg"></div>
   <div class="lab">OpenAI Student Collective</div>
   <div class="h1">OpenAIの公式プログラムです</div>
-  <div class="op-ab" data-a="300">学生が集まり、ワークショップやイベントを通じて、最新のAIツールを実践・探求するコミュニティです。<br>東京大学では、Campus Lead（学生）の2人が運営しています。OpenAIの社員ではなく、みなさんと同じ学生です。</div>
+  <div class="op-ab" data-a="300">学生が集まり、ワークショップやイベントを通じて、最新のAIツールを実践・探求するコミュニティです。<br>東京大学では、Campus Lead（学生）の2人が運営しています。<br>OpenAIの社員ではなく、みなさんと同じ学生です。</div>
   <div class="card op-mem op-m1" data-f="1">
     <div class="op-ph"><i></i><i></i><img src="img/zhai.jpg" alt="翟 俊博"></div>
     <div><div class="op-mn">翟 俊博</div><div class="op-mk">ディ ジュンボ</div><div class="op-mf">工学部・2年</div><span class="op-cl">Campus Lead</span></div>
@@ -431,7 +431,7 @@ OpenAI Student Collectiveは、OpenAIの公式プログラムです。東京大�
 .os-step:last-child{margin-bottom:0}
 .os-step b{flex:none;width:56px;height:56px;border-radius:50%;background:#1F9D57;color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pulse 2.4s ease-out infinite}
 .os-step:nth-child(3) b{animation-delay:.8s}.os-step:nth-child(4) b{animation-delay:1.6s}
-.os-step span{font-size:28px;font-weight:700;line-height:1.35}
+.os-step span{font-size:28px;font-weight:700;line-height:1.35;white-space:nowrap}
 .os-end{position:absolute;left:1064px;top:662px;width:440px;height:130px;border-radius:24px;background:#123A2C;color:#fff;font-size:29px;font-weight:700;line-height:1.5;display:flex;align-items:center;justify-content:center;text-align:center}
 
 /* ---------- o-works：作品が横に流れる ---------- */
@@ -1689,9 +1689,9 @@ document.querySelectorAll('svg.ag6-d').forEach(svg=>{
 .ed-mh .icb{width:88px;height:88px}
 .ed-mh .icb .ic{width:48px;height:48px;animation:bob 3.6s ease-in-out infinite}
 .ed-c2 .ed-mh .icb .ic{animation-delay:-1.2s}.ed-c3 .ed-mh .icb .ic{animation-delay:-2.4s}
-.ed-mh b{display:block;font-size:36px;font-weight:700;line-height:1.25}
+.ed-mh b{display:block;white-space:nowrap;font-size:34px;font-weight:700;line-height:1.25}
 .ed-mh small{display:block;font-size:21px;font-weight:700;color:#1F9D57;margin-top:4px}
-.ed-mc .prompt{margin-top:22px;font-size:25px;padding:14px 22px;line-height:1.55}
+.ed-mc .prompt{margin-top:22px;font-size:24px;padding:14px 22px;line-height:1.55}
 .ed-mc .prompt + .prompt{margin-top:12px}
 .ed-mf{margin-top:auto;border-top:2px solid #E6EFE9;padding-top:14px;font-size:23px;font-weight:700;line-height:1.6;color:#55535F}
 .ed-mbot{position:absolute;left:96px;top:782px;font-size:30px;font-weight:700;color:#fff}
@@ -1840,7 +1840,7 @@ document.querySelectorAll('svg.ag6-d').forEach(svg=>{
   </div>
   <div class="ed-url" data-a="1100">student-collective-utokyo.github.io</div>
   <div class="ed-ud" data-a="1300">お知らせ、みんなの作品、活動の記録は、<br>すべてこのサイトに載せていきます。</div>
-  <div class="ed-sst" data-a="1500">OpenAI Student Collective全体のニュース：openaistudentcollective.substack.com</div>
+  <div class="ed-sst" data-a="1500">OpenAI Student Collective全体のニュース：<br>openaistudentcollective.substack.com</div>
   <aside class="note">【今後のつながり】
 続きは、ここでできます。Studio Sessionは、作業したり質問したりできる時間です。
 第4回は期末前なので、Codexで試験対策をする予定です。日時は、決まったらサイトでお知らせします。
