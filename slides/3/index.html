@@ -251,7 +251,7 @@ body.list #pg{display:none}
     <div class="op-step" data-a="450"><b><em>2</em>Codexを入れて、ログイン</b><p>Mac：openai.com/codex<br>Windows：Microsoft Storeで「ChatGPT」<br>ログインして、Codexを選んでください</p></div>
     <div class="op-step" data-a="700"><b><em>3</em>LINEで友だち追加</b><p>右のQRから</p></div>
   </div>
-  <div class="op-wifi" data-a="950"><i class="ic" data-i="wifi"></i>Wi-Fi<span>［会場が決まったら書く］</span></div>
+  <div class="op-wifi" data-a="950"><i class="ic" data-i="wifi"></i>Wi-Fi<span>大学のWi-Fi（UTokyo WiFi）</span></div>
   <div class="card op-qrc op-q1 qrglow" data-a="400">
     <img class="op-qimg" src="img/qr-check-in.png" alt="チェックインQR"><div class="op-qu">bit.ly/oaisc-check-in</div>
     <div class="op-qn">チェックイン</div>
@@ -1638,6 +1638,8 @@ document.querySelectorAll('svg.ag6-d').forEach(svg=>{
 @keyframes stNudge{50%{transform:translateX(8px)}}
 .st-qc{position:absolute;left:1000px;top:220px;width:504px;height:600px;padding:40px;display:flex;flex-direction:column;align-items:center}
 .st-qc .tbd{width:410px;height:410px;font-size:26px;padding:24px}
+.st-qc .st-qimg{width:380px;height:380px;display:block;image-rendering:pixelated;border-radius:8px}
+.st-qc .st-qu{font-size:22px;font-weight:700;color:#55535F;margin-top:6px}
 .st-qc b{font-size:38px;font-weight:700;margin-top:22px}
 </style>
 
@@ -1662,7 +1664,7 @@ document.querySelectorAll('svg.ag6-d').forEach(svg=>{
     <div><b>3</b>作りはじめる</div>
   </div>
   <div class="card st-qc qrglow" data-a="400">
-    <div class="tbd">Studio Sessionの<br>チェックインQR<br>（Lumaができたら差し替え）</div>
+    <img class="st-qimg" src="img/qr-studio.png" alt="Studio SessionのチェックインQR"><div class="st-qu">bit.ly/oaisc-studio-sessions</div>
     <b>Studio Session</b>
   </div>
   <aside class="note">【Studio Session チェックイン】
