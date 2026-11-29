@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学園祭をエージェントに任せる（A 組織図）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d1512;overflow:hidden}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;color:#181724;font-feature-settings:"palt"}
+#fit{position:absolute;left:50%;top:50%;width:1600px;height:900px}
+.stage{position:absolute;inset:0;background:url(bg-green.jpg) center/cover;overflow:hidden;cursor:pointer;user-select:none}
+.instant,.instant *,.instant *::after,.instant *::before{transition:none!important;animation:none!important}
+
+/* 背景でゆっくり動く光 */
+.glowbg{position:absolute;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.38),rgba(255,255,255,0) 62%);left:-260px;top:-360px;pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(980px,420px)}}
+
+/* 見出し */
+.cap{position:absolute;left:96px;top:72px;width:1400px}
+.lab{font-size:26px;font-weight:700;color:#1F9D57;letter-spacing:.06em;height:32px}
+.h1{font-size:60px;font-weight:700;line-height:1.25;margin-top:4px;transition:opacity .5s,transform .5s}
+.h1.out{opacity:0;transform:translateY(12px)}
+.sub2{font-size:26px;font-weight:600;color:#55535F;margin-top:6px;height:36px;transition:opacity .5s}
+.sub2.out{opacity:0}
+/* 待っているカードの鍵、価格表からの「待ち」の矢印 */
+.lock{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:#FFF3D6;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.4);z-index:3}
+.lock svg{width:26px;height:26px}
+.sub[data-s=wait] .lock{opacity:1;transform:scale(1);animation:lockp 1.6s ease-in-out infinite}
+@keyframes lockp{50%{box-shadow:0 0 0 8px rgba(227,163,37,.25)}}
+.lock.open{opacity:1;transform:scale(1.25) rotate(-12deg);background:#DFF3E6}
+
+/* 出入り（ゆっくりめ） */
+.pop{opacity:0;transform:translateY(20px) scale(.96);transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.pop.on{opacity:1;transform:none}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* ノード */
+.node{position:absolute;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(18,58,44,.12);display:flex;align-items:center;gap:18px;padding:0 26px}
+.node svg{flex:none;overflow:visible}
+.nm{font-size:30px;font-weight:700;line-height:1.2}
+.nm small{display:block;font-size:19px;font-weight:600;color:#55535F;margin-top:4px}
+#you{left:96px;top:330px;width:250px;height:130px}
+#main{left:620px;top:320px;width:340px;height:150px;background:#123A2C;color:#fff}
+#main .nm small{color:#9FD9B8}
+#main.on{animation:breathe 3.2s ease-in-out 1s infinite}
+@keyframes breathe{0%,100%{box-shadow:0 0 0 0 rgba(31,157,87,.0),0 10px 30px rgba(18,58,44,.25)}50%{box-shadow:0 0 0 12px rgba(31,157,87,.22),0 10px 30px rgba(18,58,44,.25)}}
+.eye{transform-box:fill-box;transform-origin:center;animation:wink 4.5s infinite}
+@keyframes wink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ant{transform-box:fill-box;transform-origin:center;animation:antp 1.6s ease-in-out infinite}
+@keyframes antp{50%{transform:scale(1.6);opacity:.6}}
+
+/* サブ */
+.sub{position:absolute;top:610px;width:280px;height:160px;background:#fff;border-radius:26px;box-shadow:0 10px 30px rgba(18,58,44,.12);padding:20px 22px;overflow:hidden;transition:opacity .7s,transform .7s cubic-bezier(.2,.9,.3,1.2),top .9s ease,height .9s ease,box-shadow .4s}
+.sub .hd{display:flex;align-items:center;gap:12px}
+.sub .t{font-size:25px;font-weight:700}
+.st{margin-top:14px;font-size:20px;font-weight:600;color:#55535F;display:flex;align-items:center;gap:8px;height:28px}
+.st i{width:12px;height:12px;border-radius:50%;background:#c9c7bd;flex:none}
+.st.work i{background:#1F9D57;animation:blink 1s infinite}
+.st.wait{color:#B07A10}.st.wait i{background:#E3A325;animation:blink 1.8s infinite}
+.st.done{color:#1F9D57}.st.done i{background:#1F9D57}
+.st.ng{color:#D64545}.st.ng i{background:#D64545;animation:blink .6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.pb{margin-top:14px;height:12px;border-radius:6px;background:#EEECE4;overflow:hidden}
+.pb b{display:block;height:100%;width:0;background:#1F9D57;border-radius:6px;transition:width linear}
+/* 作業中：バーのしま模様が流れる・アイコンが弾む */
+.sub[data-s=work] .pb b{background:repeating-linear-gradient(-45deg,#1F9D57 0 12px,#45C07F 12px 24px);background-size:34px 34px;animation:stripe .7s linear infinite}
+@keyframes stripe{to{background-position:34px 0}}
+.sub[data-s=work] .hd svg{animation:hop 1.1s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.sub[data-s=work].on{animation:workpulse 1.8s ease-in-out infinite}
+@keyframes workpulse{50%{box-shadow:0 0 0 5px rgba(31,157,87,.18),0 14px 34px rgba(18,58,44,.16)}}
+.sub[data-s=wait].on{opacity:.82}
+/* 完了：右上にチェック */
+.sub::after{content:"";position:absolute;right:16px;top:16px;width:32px;height:32px;border-radius:50%;background:#1F9D57 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/18px no-repeat;transform:scale(0);transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.sub[data-s=done]::after{transform:scale(1)}
+.sub.made::after{display:none}
+.sub.ok{box-shadow:0 0 0 4px #1F9D57,0 10px 30px rgba(18,58,44,.12)}
+.sub.bad{box-shadow:0 0 0 4px #D64545,0 10px 30px rgba(18,58,44,.12);animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+#s-price{left:170px}#s-poster{left:490px}#s-site{left:810px}#s-check{left:1130px}
+.scan{position:absolute;left:-80px;top:0;bottom:0;width:80px;background:linear-gradient(90deg,transparent,rgba(31,157,87,.28),transparent);opacity:0}
+.sub[data-s=work] .scan{opacity:1;animation:scan 1.4s linear infinite}
+@keyframes scan{from{left:-80px}to{left:300px}}
+
+/* できあがり（サブのカードが成果物に変わる） */
+.prod{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .8s;padding:14px}
+.sub.made{height:230px;top:560px}
+.sub.made .prod{opacity:1}
+.sub.made.on{animation:bob 3.6s ease-in-out 1s infinite}
+#s-poster.made.on{animation-delay:1.5s}#s-site.made.on{animation-delay:2s}
+.tag{position:absolute;right:10px;top:8px;font-size:13px;color:#9a988f}
+.menu{border:2px solid #123A2C;border-radius:14px;height:100%;padding:12px 16px}
+.menu h4{font-size:20px;text-align:center;letter-spacing:.2em;margin-bottom:8px}
+.menu p{display:flex;justify-content:space-between;font-size:18px;font-weight:600;line-height:1.75;border-bottom:1px dashed #d9d6cc}
+.poster{height:100%;border-radius:14px;background:linear-gradient(135deg,#FFB547,#FF6F61);background-size:200% 200%;animation:sheen 6s ease-in-out infinite;color:#fff;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between}
+@keyframes sheen{50%{background-position:100% 100%}}
+.poster b{font-size:34px;line-height:1.1}.poster span{font-size:16px;font-weight:700}
+.site{height:100%;border-radius:12px;border:2px solid #d9d6cc;overflow:hidden}
+.site .bar{height:22px;background:#EEECE4;display:flex;gap:6px;align-items:center;padding-left:8px}
+.site .bar i{width:8px;height:8px;border-radius:50%;background:#c9c7bd}
+.site .hero{height:86px;background:linear-gradient(135deg,#1F9D57,#7ED3A2);background-size:200% 200%;animation:sheen 6s ease-in-out infinite;color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.site .btns{display:flex;gap:8px;padding:10px}.site .btns i{flex:1;height:34px;border-radius:8px;background:#F4F2EC}
+
+/* ふきだし */
+.bub{position:absolute;background:#fff;border-radius:22px;padding:16px 24px;font-size:26px;font-weight:600;line-height:1.45;box-shadow:0 8px 24px rgba(18,58,44,.14);max-width:470px;min-height:62px}
+.bub:after{content:"";position:absolute;left:44px;bottom:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.bub.on{animation:bob 4s ease-in-out 1.2s infinite}
+.bub.dk{background:#123A2C;color:#fff}.bub.dk:after{border-top-color:#123A2C}
+.bub.red{background:#FFF1F0;color:#B23131;box-shadow:0 0 0 3px #D64545}.bub.red:after{border-top-color:#D64545}
+#b-you{left:96px;top:205px}
+#b-main{left:620px;top:200px}
+#b-check{left:1040px;top:470px}
+.think{display:inline-flex;gap:9px;padding:8px 2px}
+.think i{width:11px;height:11px;border-radius:50%;background:currentColor;opacity:.35;animation:thk 1.2s infinite}
+.think i:nth-child(2){animation-delay:.2s}.think i:nth-child(3){animation-delay:.4s}
+@keyframes thk{30%{opacity:1;transform:translateY(-4px)}}
+
+/* 計画 */
+#plan{position:absolute;left:1040px;top:230px;width:450px;background:#fff;border-radius:26px;padding:24px 28px;box-shadow:0 10px 30px rgba(18,58,44,.12)}
+#plan h3{font-size:22px;color:#1F9D57;margin-bottom:10px}
+#plan li{list-style:none;font-size:24px;font-weight:600;line-height:1.8;display:flex;align-items:center;gap:12px;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s}
+#plan li.on{opacity:1;transform:none}
+#plan li em{width:28px;height:28px;border-radius:50%;border:2px solid #c9c7bd;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;transition:background .4s,border-color .4s}
+#plan li.cur em{border-color:#1F9D57;animation:ring 1.5s ease-out infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(31,157,87,.45)}100%{box-shadow:0 0 0 12px rgba(31,157,87,0)}}
+#plan li.ck em{background:#1F9D57;border-color:#1F9D57;animation:none}
+#plan li.ck em:after{content:"";width:10px;height:6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+#plan li span{color:#55535F;font-size:19px}
+
+/* 線と、線の上を流れる点 */
+svg#wires{position:absolute;inset:0;pointer-events:none}
+.w{fill:none;stroke:#123A2C;stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset 1.1s ease,opacity .3s}
+.w.on{stroke-dashoffset:0;opacity:1}
+.w.green{stroke:#1F9D57}.w.red{stroke:#D64545}.w.amber{stroke:#E3A325;stroke-dasharray:none}
+.fl{fill:none;stroke:#2BC46F;stroke-width:13;stroke-linecap:round;stroke-dasharray:.1 90;opacity:0;transition:opacity .5s;filter:drop-shadow(0 0 5px rgba(43,196,111,.75))}
+.fl.on{opacity:1;transition-delay:1.1s;animation:flow 2.2s linear infinite}
+.fl.red{stroke:#F06B6B;filter:drop-shadow(0 0 5px rgba(240,107,107,.7))}.fl.amber{stroke:#F2B33D;filter:drop-shadow(0 0 5px rgba(242,179,61,.7))}
+@keyframes flow{to{stroke-dashoffset:-90.1}}
+
+/* 飛ぶもの */
+.tok{position:absolute;left:0;top:0;background:#1F9D57;color:#fff;font-size:20px;font-weight:700;padding:9px 18px;border-radius:999px;opacity:0;white-space:nowrap;transition:transform 1.3s cubic-bezier(.5,0,.2,1),opacity .4s;box-shadow:0 6px 16px rgba(18,58,44,.25);z-index:5}
+.tok.y{background:#E3A325}
+
+/* 会社 */
+#org{position:absolute;inset:0;pointer-events:none}
+.oN{position:absolute;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s;background:#fff;border-radius:22px;box-shadow:0 10px 30px rgba(18,58,44,.12);display:flex;align-items:center;justify-content:center;font-weight:700;text-align:center}
+.oN.on{opacity:1;transform:none}
+.oN.boss{font-size:28px;border:3px solid #123A2C}
+.oN.boss.on{animation:breathe 3.2s ease-in-out 1s infinite}
+.oN.m{background:#123A2C;color:#fff;font-size:27px}
+.oN.m.on{animation:breathe 3.2s ease-in-out infinite}
+.oN.s{font-size:20px;border-radius:16px}
+.oN.s.on{animation:bob 3.4s ease-in-out infinite}
+
+/* 下の操作 */
+.dots{position:absolute;right:56px;bottom:34px;display:flex;gap:10px}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(18,58,44,.2);transition:background .3s,width .3s}
+.dots i.on{background:#123A2C;width:30px;border-radius:6px}
+.hint{position:absolute;left:96px;bottom:30px;font-size:17px;color:rgba(24,23,36,.45)}
+</style>
+</head>
+<body>
+<div id="fit"><div class="stage" id="stage">
+  <div class="glowbg"></div>
+
+  <div class="cap"><div class="lab" id="lab"></div><div class="h1" id="h1"></div><div class="sub2" id="sub2"></div></div>
+
+  <svg id="wires" viewBox="0 0 1600 900">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D64545"/></marker>
+      <marker id="am" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E3A325"/></marker>
+      <marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F9D57"/></marker>
+    </defs>
+    <path class="w" id="w-you" pathLength="1" d="M346,395 L620,395"/>
+    <path class="w" id="w-price" pathLength="1" d="M790,470 C790,545 310,535 310,610"/>
+    <path class="w" id="w-poster" pathLength="1" d="M790,470 C790,545 630,535 630,610"/>
+    <path class="w" id="w-site" pathLength="1" d="M790,470 C790,545 950,535 950,610"/>
+    <path class="w" id="w-check" pathLength="1" d="M790,470 C790,545 1270,535 1270,610"/>
+    <path class="w amber" id="w-dep1" pathLength="1" d="M330,772 C330,830 610,830 622,782" marker-end="url(#am)"/>
+    <path class="w amber" id="w-dep2" pathLength="1" d="M300,772 C300,870 930,870 942,782" marker-end="url(#am)"/>
+    <path class="w red" id="w-back" pathLength="1" d="M1270,772 C1270,858 640,858 632,780" marker-end="url(#ar)"/>
+    <path class="w green" id="w-up1" pathLength="1" d="M310,560 C310,510 760,530 770,478" marker-end="url(#ag)"/>
+    <path class="w green" id="w-up2" pathLength="1" d="M630,560 C630,520 780,530 785,478" marker-end="url(#ag)"/>
+    <path class="w green" id="w-up3" pathLength="1" d="M950,560 C950,520 800,530 798,478" marker-end="url(#ag)"/>
+    <path class="w green" id="w-give" pathLength="1" d="M618,420 L352,420" marker-end="url(#ag)"/>
+    <g id="org-w"></g>
+  </svg>
+
+  <div class="node pop" id="you">
+    <svg width="58" height="58" viewBox="0 0 48 48" fill="none" stroke="#123A2C" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></svg>
+    <div class="nm">あなた</div>
+  </div>
+
+  <div class="node pop" id="main">
+    <svg width="62" height="62" viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24" rx="8"/><path d="M24 14V9"/><circle class="ant" cx="24" cy="6" r="2.4" fill="#7ED3A2" stroke="none"/><circle class="eye" cx="18" cy="26" r="2.4" fill="#fff"/><circle class="eye" cx="30" cy="26" r="2.4" fill="#fff"/><path d="M5 24v6M43 24v6"/></svg>
+    <div class="nm">企画係<small>メインのエージェント</small></div>
+  </div>
+
+  <div class="bub pop" id="b-you"></div>
+  <div class="bub dk pop" id="b-main"></div>
+
+  <div class="pop" id="plan">
+    <h3>計画</h3>
+    <ul>
+      <li id="p1"><em></em>価格表をつくる</li>
+      <li id="p2"><em></em>ポスターをつくる <span>価格のあと</span></li>
+      <li id="p3"><em></em>宣伝サイトをつくる <span>価格のあと</span></li>
+      <li id="p4"><em></em>ぜんぶをチェック</li>
+    </ul>
+  </div>
+
+  <div class="sub pop" id="s-price">
+    <div class="hd"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#123A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24" rx="8"/><path d="M24 14V8"/><circle class="eye" cx="18" cy="26" r="2" fill="#123A2C"/><circle class="eye" cx="30" cy="26" r="2" fill="#123A2C"/></svg><div class="t">価格表係</div></div>
+    <div class="st"><i></i><span>待機中</span></div><div class="pb"><b></b></div>
+    <div class="prod"><div class="menu"><h4>MENU</h4><p>いちごクリーム<span>400円</span></p><p>チョコバナナ<span>400円</span></p><p>ツナチーズ<span>450円</span></p></div><div class="tag">仮</div></div>
+  </div>
+  <div class="sub pop" id="s-poster"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#B07A10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+    <div class="hd"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#123A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24" rx="8"/><path d="M24 14V8"/><circle class="eye" cx="18" cy="26" r="2" fill="#123A2C"/><circle class="eye" cx="30" cy="26" r="2" fill="#123A2C"/></svg><div class="t">ポスター係</div></div>
+    <div class="st"><i></i><span>待機中</span></div><div class="pb"><b></b></div>
+    <div class="prod"><div class="poster"><span>駒場祭　1号館前</span><b>ふわふわ<br>クレープ</b><span>400円から</span></div><div class="tag" style="color:#fff">仮</div></div>
+  </div>
+  <div class="sub pop" id="s-site"><div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="#B07A10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div>
+    <div class="hd"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#123A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="14" width="30" height="24" rx="8"/><path d="M24 14V8"/><circle class="eye" cx="18" cy="26" r="2" fill="#123A2C"/><circle class="eye" cx="30" cy="26" r="2" fill="#123A2C"/></svg><div class="t">サイト係</div></div>
+    <div class="st"><i></i><span>待機中</span></div><div class="pb"><b></b></div>
+    <div class="prod"><div class="site"><div class="bar"><i></i><i></i><i></i></div><div class="hero">ふわふわクレープ</div><div class="btns"><i></i><i></i><i></i></div></div><div class="tag">仮</div></div>
+  </div>
+  <div class="sub pop" id="s-check">
+    <div class="hd"><svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#123A2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l10 10"/><path d="M16 21l4 4 7-8"/></svg><div class="t">チェック係</div></div>
+    <div class="st"><i></i><span>待機中</span></div><div class="pb"><b></b></div>
+    <div class="scan"></div>
+  </div>
+
+  <div class="bub red pop" id="b-check">ポスターの値段が、<br>サイトと違います</div>
+
+  <div id="org"></div>
+
+  <div class="tok" id="t1">価格表をお願い</div>
+  <div class="tok" id="t2">ポスターをお願い</div>
+  <div class="tok" id="t3">サイトをお願い</div>
+  <div class="tok y" id="t4">価格：400円・450円</div>
+  <div class="tok y" id="t5">価格：400円・450円</div>
+
+  <div class="hint">クリック・→ で次へ　← で戻る　F で全画面</div>
+  <div class="dots" id="dots"></div>
+</div></div>
+
+<script>
+// 全体の速さ。大きいほどゆっくり（1＝最初の稿の速さ）
+const SLOW=1.6;
+
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);$('#fit').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+// 線ごとに「流れる点」の線を重ねる
+function addFlow(p){const f=p.cloneNode();f.id=p.id?p.id+'-f':'';f.removeAttribute('pathLength');f.removeAttribute('marker-end');
+  f.setAttribute('class','fl'+(p.classList.contains('red')?' red':'')+(p.classList.contains('green')?' green':''));p.after(f);return f}
+document.querySelectorAll('#wires path.w').forEach(addFlow);
+
+let run=0,fast=false;
+const sleep=ms=>fast?Promise.resolve():new Promise(r=>setTimeout(r,ms*SLOW));
+const alive=id=>id===run;
+function on(s,v=true){const e=$(s);e.classList.toggle('on',v);if(e.id){const f=document.getElementById(e.id+'-f');if(f)f.classList.toggle('on',v)}}
+function setH(lab,txt,sub=''){const h=$('#h1'),u=$('#sub2');$('#lab').textContent=lab;if(fast){h.textContent=txt;u.textContent=sub;h.classList.remove('out');u.classList.remove('out');return}h.classList.add('out');u.classList.add('out');setTimeout(()=>{h.textContent=txt;u.textContent=sub;h.classList.remove('out');u.classList.remove('out')},450)}
+function bub(s,txt){const b=$(s);if(!fast&&b.classList.contains('on')){b.classList.remove('on');setTimeout(()=>{b.innerHTML=txt;b.classList.add('on')},350)}else{b.innerHTML=txt;b.classList.add('on')}}
+async function think(s,txt,id){ // 「…」を出してから話す
+  if(fast){bub(s,txt);return}
+  bub(s,'<span class="think"><i></i><i></i><i></i></span>');await sleep(1100);if(!alive(id))return;
+  $(s).innerHTML=txt;
+}
+function st(id,cls,txt){const e=$(id+' .st');e.className='st '+cls;e.querySelector('span').textContent=txt;$(id).dataset.s=cls}
+function prog(id,to,ms){const b=$(id+' .pb b');b.style.transitionDuration=(fast?0:ms*SLOW)+'ms';b.style.width=to+'%'}
+function fly(tok,from,to,ms=1000){const t=$(tok);const [x1,y1]=from,[x2,y2]=to;ms*=SLOW;
+  if(fast){t.style.opacity=0;return Promise.resolve()}
+  t.style.transition='none';t.style.transform=`translate(${x1}px,${y1}px)`;t.style.opacity=1;t.offsetWidth;
+  t.style.transition='';t.style.transitionDuration=ms+'ms, 400ms';t.style.transform=`translate(${x2}px,${y2}px)`;
+  return new Promise(r=>setTimeout(()=>{t.style.opacity=0;r()},ms))}
+function cursor(){ // 計画の「次にやること」を光らせる
+  const li=[...document.querySelectorAll('#plan li')];li.forEach(l=>l.classList.remove('cur'));
+  const n=li.find(l=>l.classList.contains('on')&&!l.classList.contains('ck'));if(n)n.classList.add('cur')}
+const check=p=>{$(p).classList.add('ck');cursor()};
+
+const STEPS=[
+  async id=>{ // 1
+    setH('STEP 1','やりたいことを、ひとこと伝える');
+    on('#you');await sleep(600);if(!alive(id))return;
+    bub('#b-you','駒場祭で、クレープ屋をやりたい。<br>準備を手伝って！');
+  },
+  async id=>{ // 2
+    setH('STEP 2','メインのエージェントが、計画を立てる');
+    on('#w-you');await sleep(700);if(!alive(id))return;
+    on('#main');await sleep(700);if(!alive(id))return;
+    await think('#b-main','メニューと予算は？',id);if(!alive(id))return;await sleep(1100);if(!alive(id))return;
+    bub('#b-you','3種類で、予算は2万円！');await sleep(1300);if(!alive(id))return;
+    await think('#b-main','了解。この順番で進めます',id);if(!alive(id))return;await sleep(400);if(!alive(id))return;
+    on('#plan');
+    for(const p of ['#p1','#p2','#p3','#p4']){await sleep(380);if(!alive(id))return;on(p)}
+    cursor();
+  },
+  async id=>{ // 3
+    setH('STEP 3','順番が大事な仕事は、先に','ポスターもサイトも、値段が決まらないと作れない');
+    on('#b-you',false);on('#b-main',false);
+    on('#w-price');on('#w-poster');on('#w-site');await sleep(700);if(!alive(id))return;
+    on('#s-price');on('#s-poster');on('#s-site');await sleep(500);if(!alive(id))return;
+    fly('#t1',[640,450],[200,640]);await sleep(350);if(!alive(id))return;
+    fly('#t2',[700,450],[520,640]);await sleep(350);if(!alive(id))return;
+    await fly('#t3',[760,450],[840,640]);if(!alive(id))return;
+    st('#s-price','work','作成中…');prog('#s-price',100,2200);
+    st('#s-poster','wait','価格が決まるまで待機');st('#s-site','wait','価格が決まるまで待機');
+    await sleep(300);if(!alive(id))return;on('#w-dep1');on('#w-dep2');
+    await sleep(2250);if(!alive(id))return;
+    st('#s-price','done','完了');check('#p1');
+  },
+  async id=>{ // 4
+    setH('STEP 4','並べられる仕事は、同時に','値段が決まったので、ポスターとサイトを同時に作る');
+    fly('#t4',[200,700],[500,700]);await fly('#t5',[200,700],[820,700],1200);if(!alive(id))return;
+    on('#w-dep1',false);on('#w-dep2',false);
+    document.querySelectorAll('.lock').forEach(l=>l.classList.add('open'));await sleep(500);if(!alive(id))return;
+    document.querySelectorAll('.lock').forEach(l=>l.classList.remove('open'));
+    st('#s-poster','work','作成中…');st('#s-site','work','作成中…');
+    prog('#s-poster',100,2600);prog('#s-site',100,3000);
+    await sleep(2650);if(!alive(id))return;
+    st('#s-poster','done','完了');check('#p2');
+    await sleep(400);if(!alive(id))return;
+    st('#s-site','done','完了');check('#p3');
+  },
+  async id=>{ // 5
+    setH('STEP 5','チェックして、違ったら直させる','チェック係が見比べて、違うところを差し戻す');
+    on('#w-check');await sleep(700);if(!alive(id))return;
+    on('#s-check');await sleep(500);if(!alive(id))return;
+    st('#s-check','work','確認中…');prog('#s-check',100,2400);
+    await sleep(2500);if(!alive(id))return;
+    st('#s-check','ng','違いを見つけた');$('#s-check').classList.add('bad');on('#b-check');
+    await sleep(1200);if(!alive(id))return;
+    on('#w-back');$('#s-poster').classList.add('bad');st('#s-poster','ng','差し戻し');prog('#s-poster',0,400);
+    await sleep(1300);if(!alive(id))return;
+    $('#s-poster').classList.remove('bad');st('#s-poster','work','修正中…');prog('#s-poster',100,1800);
+    await sleep(1850);if(!alive(id))return;
+    st('#s-poster','done','完了');on('#w-back',false);on('#b-check',false);
+    $('#s-check').classList.remove('bad');st('#s-check','done','OK');check('#p4');
+  },
+  async id=>{ // 6
+    setH('STEP 6','最後は、まとめてあなたに');
+    ['#w-price','#w-poster','#w-site','#w-check'].forEach(s=>on(s,false));
+    on('#s-check',false);on('#plan',false);
+    for(const s of ['#s-price','#s-poster','#s-site']){$(s).classList.add('made');await sleep(450);if(!alive(id))return}
+    on('#w-up1');on('#w-up2');on('#w-up3');await sleep(1100);if(!alive(id))return;
+    on('#w-you',false);on('#w-give');await sleep(900);if(!alive(id))return;
+    await think('#b-main','できました。確認してください',id);
+  },
+  async id=>{ // 7
+    setH('STEP 7','メインを何人も置けば、会社みたいに');
+    ['#you','#main','#b-main','#s-price','#s-poster','#s-site','#s-check','#w-you','#w-up1','#w-up2','#w-up3','#w-give'].forEach(s=>on(s,false));
+    await sleep(700);if(!alive(id))return;
+    await buildOrg(id);
+  }
+];
+
+const ORG={boss:{x:800,y:250,w:300,h:96,t:'あなた（社長）'},
+  mains:[{x:330,t:'企画係',subs:['価格表係','レイアウト係']},{x:800,t:'会計係',subs:['仕入れ係','売上記録係']},{x:1270,t:'広報係',subs:['ポスター係','サイト係','SNS係']}]};
+async function buildOrg(id){
+  const org=$('#org'),wg=$('#org-w');org.innerHTML='';wg.innerHTML='';
+  const node=(cls,x,y,w,h,t)=>{const d=document.createElement('div');d.className='oN '+cls;Object.assign(d.style,{left:(x-w/2)+'px',top:y+'px',width:w+'px',height:h+'px',animationDelay:(Math.random()*2).toFixed(2)+'s'});d.textContent=t;org.appendChild(d);d.offsetWidth;d.classList.add('on');return d};
+  const wire=d=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','w');p.setAttribute('pathLength','1');p.setAttribute('d',d);wg.appendChild(p);const f=addFlow(p);
+    p.getBoundingClientRect();const go=()=>{p.classList.add('on');f.classList.add('on')};fast?go():requestAnimationFrame(go)};
+  const b=ORG.boss;node('boss',b.x,b.y,b.w,b.h,b.t);
+  await sleep(600);if(!alive(id))return;
+  const my=440,mh=104,sy=650,sh=76;
+  for(const m of ORG.mains)wire(`M${b.x},${b.y+b.h} C${b.x},${b.y+b.h+60} ${m.x},${my-60} ${m.x},${my}`);
+  await sleep(700);if(!alive(id))return;
+  for(const m of ORG.mains)node('m',m.x,my,280,mh,m.t);
+  await sleep(700);if(!alive(id))return;
+  const pos=m=>{const n=m.subs.length,sw=n===3?150:180,gap=14,tot=n*sw+(n-1)*gap;return m.subs.map((s,i)=>({s,sw,cx:m.x-tot/2+sw/2+i*(sw+gap)}))};
+  for(const m of ORG.mains)pos(m).forEach(p=>wire(`M${m.x},${my+mh} C${m.x},${my+mh+50} ${p.cx},${sy-50} ${p.cx},${sy}`));
+  await sleep(700);if(!alive(id))return;
+  for(const m of ORG.mains){pos(m).forEach(p=>node('s',p.cx,sy,p.sw,sh,p.s));await sleep(350);if(!alive(id))return}
+}
+
+// 初期状態にもどす
+function reset(){
+  document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.ok,.bad,.made,.ck,.cur').forEach(e=>e.classList.remove('ok','bad','made','ck','cur'));document.querySelectorAll('.lock').forEach(l=>l.classList.remove('open'));
+  document.querySelectorAll('.sub').forEach(s=>{delete s.dataset.s;const e=s.querySelector('.st');e.className='st';e.querySelector('span').textContent='待機中'});
+  document.querySelectorAll('.pb b').forEach(b=>{b.style.transitionDuration='0ms';b.style.width='0'});
+  document.querySelectorAll('.tok').forEach(t=>t.style.opacity=0);
+  $('#org').innerHTML='';$('#org-w').innerHTML='';
+  $('#lab').textContent='';$('#h1').textContent='';
+}
+
+let cur=0;
+const dots=$('#dots');STEPS.forEach(()=>dots.appendChild(document.createElement('i')));
+function paintDots(){[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur-1))}
+function tell(busy){if(typeof EMBED!=='undefined'&&EMBED)parent.postMessage({deck:'astep',cur,total:STEPS.length,busy},'*')}
+async function jump(n){ // n 番目の終わりの状態へ一気に
+  const id=++run;stage.classList.add('instant');fast=true;reset();
+  for(let i=0;i<n;i++)await STEPS[i](id);
+  fast=false;stage.offsetWidth;stage.classList.remove('instant');cur=n;paintDots();tell(false);
+}
+// スライド（index.html）の中に埋め込まれたとき：端まで来たらスライド側に知らせる
+const EMBED=new URLSearchParams(location.search).has('embed');
+if(EMBED){document.querySelector('.hint').style.display='none';document.getElementById('dots').style.display='none'}
+addEventListener('message',e=>{const d=e.data||{};
+  if(d.cmd==='start'){jump(0).then(next)}else if(d.cmd==='end'){jump(STEPS.length)}
+  else if(d.cmd==='next'){next()}else if(d.cmd==='prev'){prev()}});
+async function next(){
+  if(cur>=STEPS.length){if(EMBED)parent.postMessage({deck:'next'},'*');return}
+  await jump(cur); // 途中なら今の段を終わらせる
+  const id=++run;cur++;paintDots();tell(true);STEPS[cur-1](id).then(()=>{if(alive(id))tell(false)});
+}
+function prev(){if(EMBED&&cur<=1){parent.postMessage({deck:'prev'},'*');return}jump(Math.max(0,cur-1))}
+
+stage.addEventListener('click',next);
+addEventListener('keydown',e=>{
+  if(['ArrowRight',' ','Enter','PageDown'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(EMBED&&!['ArrowLeft','PageUp','Backspace'].includes(e.key)){parent.postMessage({deck:'key',key:e.key},'*')}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(e.key==='r'||e.key==='R'){jump(0)}
+});
+const q=new URLSearchParams(location.search).get('step');
+if(q)jump(+q);else if(EMBED){jump(0);parent.postMessage({deck:'ready'},'*')}else next();
+</script>
+</body>
+</html>
