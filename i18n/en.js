@@ -554,6 +554,20 @@ window.SITE_I18N.en = {
     'See the real page',
   'サンプル表示中です。作品名と参加者名は架空のもので（運営メンバーは実名です）、写真のかわりに絵を置いています。':
     'Showing sample data. Project titles and participant names are fictional (team members are real), and illustrations stand in for photos.',
+  'AIを、1人からチームに':
+    'Turn AI from a solo player into a team',
+  'AIを、':
+    'Turn AI from a solo player',
+  '1人からチームに。':
+    'into a team.',
+  'エージェントで、仕事を分けて同時に進める':
+    'Split the work across agents and run it in parallel',
+  '東京大学 駒場キャンパス 5号館 513教室':
+    'Room 513, Building 5, Komaba Campus, University of Tokyo',
+  '18:30開場です':
+    'Doors open at 18:30',
+  '第4回からの日程は、決まり次第このページに載せます。':
+    'Dates from Workshop 4 on will be posted here once confirmed.',
   'Lumaで申し込む':
     'Sign up on Luma',
   'サンプルのため、Lumaのページには移動しません。':
