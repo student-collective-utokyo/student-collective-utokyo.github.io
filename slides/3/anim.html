@@ -142,6 +142,21 @@ svg#wires{position:absolute;inset:0;pointer-events:none}
 /* 飛ぶもの */
 .tok{position:absolute;left:0;top:0;background:#1F9D57;color:#fff;font-size:20px;font-weight:700;padding:9px 18px;border-radius:999px;opacity:0;white-space:nowrap;transition:transform 1.3s cubic-bezier(.5,0,.2,1),opacity .4s;box-shadow:0 6px 16px rgba(18,58,44,.25);z-index:5}
 .tok.y{background:#E3A325}
+.tok.r{background:#D64545}
+/* クイズ（12/4：価格表の結果は、だれに渡る？） */
+#qz{position:absolute;inset:0;z-index:8;background:rgba(244,243,238,.72);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
+#qz.on{opacity:1}
+#qz .qc{width:860px;background:#fff;border-radius:30px;padding:40px 48px;box-shadow:0 20px 50px rgba(18,58,44,.18);transform:translateY(16px);transition:transform .5s}
+#qz.on .qc{transform:none}
+#qz .ql{font-size:24px;font-weight:800;color:#1F9D57;letter-spacing:.06em}
+#qz .qt{font-size:40px;font-weight:700;line-height:1.35;margin:8px 0 26px}
+#qz .qo{display:flex;align-items:center;gap:18px;padding:18px 24px;border-radius:20px;border:3px solid #DCD9CF;font-size:30px;font-weight:700;margin-top:14px;transition:opacity .4s,background .4s,border-color .4s,color .4s}
+#qz .qo b{flex:none;width:52px;height:52px;border-radius:14px;background:#123A2C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px}
+#qz .qo .ok-m{margin-left:auto;font-size:24px;color:#fff;opacity:0}
+#qz.ok .qo.a{opacity:.3}
+#qz.ok .qo.b{background:#1F9D57;border-color:#1F9D57;color:#fff}
+#qz.ok .qo.b b{background:#fff;color:#1F9D57}
+#qz.ok .qo.b .ok-m{opacity:1}
 
 /* 会社 */
 #org{position:absolute;inset:0;pointer-events:none}
@@ -241,6 +256,16 @@ svg#wires{position:absolute;inset:0;pointer-events:none}
   <div class="tok" id="t3">サイトをお願い</div>
   <div class="tok y" id="t4">価格：400円・450円</div>
   <div class="tok y" id="t5">価格：400円・450円</div>
+  <div class="tok y" id="t6">価格：400円・450円</div>
+  <div class="tok r" id="t7">ポスターの値段が違う</div>
+  <div class="tok r" id="t8">値段を直して</div>
+
+  <div id="qz"><div class="qc">
+    <div class="ql">クイズ　手を挙げてください</div>
+    <div class="qt">価格表係がつくった値段は、<br>だれに渡る？</div>
+    <div class="qo a"><b>A</b>ポスター係とサイト係に、直接</div>
+    <div class="qo b"><b>B</b>いったん、メインに戻る<span class="ok-m">正解</span></div>
+  </div></div>
 
   <div class="hint">クリック・→ で次へ　← で戻る　F で全画面</div>
   <div class="dots" id="dots"></div>
@@ -310,14 +335,22 @@ const STEPS=[
     await fly('#t3',[760,450],[840,640]);if(!alive(id))return;
     st('#s-price','work','作成中…');prog('#s-price',100,2200);
     st('#s-poster','wait','価格が決まるまで待機');st('#s-site','wait','価格が決まるまで待機');
-    await sleep(300);if(!alive(id))return;on('#w-dep1');on('#w-dep2');
+    await sleep(300);if(!alive(id))return;
     await sleep(2250);if(!alive(id))return;
     st('#s-price','done','完了');check('#p1');
   },
-  async id=>{ // 4
-    setH('STEP 4','並べられる仕事は、同時に','値段が決まったので、ポスターとサイトを同時に作る');
-    fly('#t4',[200,700],[500,700]);await fly('#t5',[200,700],[820,700],1200);if(!alive(id))return;
-    on('#w-dep1',false);on('#w-dep2',false);
+  async id=>{ // クイズ（12/4）
+    setH('クイズ','価格表係がつくった値段は、だれに渡る？');
+    on('#qz');
+  },
+  async id=>{ // 4（12/4：結果はいったんメインに戻り、メインがポスター係・サイト係に渡す）
+    $('#qz').classList.add('ok');await sleep(1500);if(!alive(id))return;
+    on('#qz',false);
+    setH('STEP 4','結果はメインに戻り、メインが次の係に渡す','ポスターとサイトは、同時に作る');
+    await sleep(500);if(!alive(id))return;
+    on('#w-up1');await fly('#t6',[200,600],[690,470],1100);if(!alive(id))return;on('#w-up1',false);
+    await think('#b-main','値段が決まりました。<br>ポスターとサイトに伝えます',id);if(!alive(id))return;await sleep(500);if(!alive(id))return;
+    fly('#t4',[600,470],[470,640],1100);await sleep(450);if(!alive(id))return;await fly('#t5',[780,470],[830,640],1100);if(!alive(id))return;
     document.querySelectorAll('.lock').forEach(l=>l.classList.add('open'));await sleep(500);if(!alive(id))return;
     document.querySelectorAll('.lock').forEach(l=>l.classList.remove('open'));
     st('#s-poster','work','作成中…');st('#s-site','work','作成中…');
@@ -328,18 +361,21 @@ const STEPS=[
     st('#s-site','done','完了');check('#p3');
   },
   async id=>{ // 5
-    setH('STEP 5','チェックして、違ったら直させる','チェック係が見比べて、違うところを差し戻す');
+    setH('STEP 5','チェックして、違ったら直させる','報告はメインへ。メインが直させる');on('#b-main',false);
     on('#w-check');await sleep(700);if(!alive(id))return;
     on('#s-check');await sleep(500);if(!alive(id))return;
     st('#s-check','work','確認中…');prog('#s-check',100,2400);
     await sleep(2500);if(!alive(id))return;
     st('#s-check','ng','違いを見つけた');$('#s-check').classList.add('bad');on('#b-check');
     await sleep(1200);if(!alive(id))return;
-    on('#w-back');$('#s-poster').classList.add('bad');st('#s-poster','ng','差し戻し');prog('#s-poster',0,400);
-    await sleep(1300);if(!alive(id))return;
+    await fly('#t7',[1150,600],[800,470],1100);if(!alive(id))return;on('#b-check',false);
+    await think('#b-main','ポスター係、<br>値段を直してください',id);if(!alive(id))return;await sleep(400);if(!alive(id))return;
+    await fly('#t8',[660,470],[500,640],1000);if(!alive(id))return;
+    $('#s-poster').classList.add('bad');st('#s-poster','ng','差し戻し');prog('#s-poster',0,400);
+    await sleep(1100);if(!alive(id))return;
     $('#s-poster').classList.remove('bad');st('#s-poster','work','修正中…');prog('#s-poster',100,1800);
     await sleep(1850);if(!alive(id))return;
-    st('#s-poster','done','完了');on('#w-back',false);on('#b-check',false);
+    st('#s-poster','done','完了');
     $('#s-check').classList.remove('bad');st('#s-check','done','OK');check('#p4');
   },
   async id=>{ // 6
@@ -350,12 +386,6 @@ const STEPS=[
     on('#w-up1');on('#w-up2');on('#w-up3');await sleep(1100);if(!alive(id))return;
     on('#w-you',false);on('#w-give');await sleep(900);if(!alive(id))return;
     await think('#b-main','できました。確認してください',id);
-  },
-  async id=>{ // 7
-    setH('STEP 7','メインを何人も置けば、会社みたいに');
-    ['#you','#main','#b-main','#s-price','#s-poster','#s-site','#s-check','#w-you','#w-up1','#w-up2','#w-up3','#w-give'].forEach(s=>on(s,false));
-    await sleep(700);if(!alive(id))return;
-    await buildOrg(id);
   }
 ];
 
