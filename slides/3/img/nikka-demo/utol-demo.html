@@ -1,0 +1,110 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>課題提出（デモ）</title>
+<!-- 第3回ワークショップ用：UTOL のスマホ版「課題提出」ページを、翟の実画面（12/8 23:05）を元に作り直したもの。
+     授業・課題・名前はすべてサンプル。どのボタンも、本物の UTOL にはつながらない。 -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9EEF5;color:#333;font:15px/1.55 "Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:22px;height:58px;padding:0 14px;background:#fff;box-shadow:0 3px 6px rgba(0,0,0,.12)}
+.top svg{flex:none}
+.top .sp{flex:1}
+.top .nm{font-size:14px;color:#555;letter-spacing:.06em}
+.top .kb{width:28px;height:28px;border-radius:50%;background:#555;display:flex;align-items:center;justify-content:center}
+.sheet{background:#fff;margin-top:12px;box-shadow:0 2px 4px rgba(0,0,0,.12)}
+h1{margin:0;padding:12px 12px 8px;font-size:19px;line-height:1.35;color:#444;font-weight:600;border-bottom:1px solid #ddd}
+.row{margin:0 8px;border-bottom:1px solid #ddd}
+.row:last-child{border-bottom:0}
+.row b{display:block;padding:9px 4px 6px;font-size:15px;color:#444}
+.row .v{padding:2px 14px 12px;font-size:14px;color:#555}
+.row .v.p{padding:8px 24px 18px;line-height:1.75}
+.red{color:#C8282D;font-weight:700;font-style:italic;font-size:13px;padding:0 4px 8px;line-height:1.4}
+a{color:#1A35C8;text-decoration:none}
+.row .v a.f{font-weight:600}
+.row .v a.u{text-decoration:underline}
+.box{margin:16px 10px 0;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.12)}
+.box h2{margin:0;padding:10px 8px;background:#9BC0EA;font-size:14px;font-weight:700;color:#333}
+.box .in{padding:10px 16px 14px}
+.lbl{display:flex;justify-content:space-between;color:#666;font-size:13px;margin:4px 6px}
+.box input{width:100%;height:30px;border:1px solid #ccc;border-radius:2px;margin:4px 0 14px;font:inherit;padding:0 6px}
+.fl{display:flex;align-items:center;gap:8px;font-size:13px;color:#666;margin:2px 0 14px}
+.fl .ref{padding:4px 12px;border-radius:999px;background:#eee;color:#333}
+.dk{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:3px;background:#4A4A4A;color:#fff;font:inherit;font-size:13px;padding:7px 16px;box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.cm{font-size:13px;color:#666;margin:0 -10px 4px}
+.cm+input{margin:0 -10px 14px;width:calc(100% + 20px)}
+.add{margin:2px -10px 0}
+.note{margin:20px 12px 14px;font-size:13.5px;color:#444}
+.big{display:block;width:calc(100% - 26px);margin:0 13px 14px;height:48px;border:0;border-radius:3px;background:#4A4A4A;color:#fff;font:inherit;font-size:16px;letter-spacing:.08em;box-shadow:0 2px 4px rgba(0,0,0,.35)}
+.big:active,.dk:active{background:#222}
+.dl{margin:22px 13px 6px;font-size:13px;color:#666}
+.dlr{display:flex;gap:8px;margin:0 13px 50px}
+.dlr input{flex:1;min-width:0;height:36px;border:1px solid #ddd;font:inherit;font-size:12px;padding:0 6px;color:#555;background:#fff}
+.dlr .dk{width:90px}
+.foot{background:#E2E2E2;padding:26px 14px 90px;color:#444}
+.foot b{display:block;font-size:15px}
+.foot small{display:block;font-size:13px;margin:2px 0 16px}
+.foot p{margin:0;font-size:11.5px;line-height:1.8;color:#555}
+.topb{position:fixed;right:10px;bottom:84px;width:52px;height:52px;border-radius:50%;background:#C9534F;color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3);border:0}
+.url{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);padding:7px 18px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:13px;color:#222;white-space:nowrap}
+.toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.9);padding:14px 20px;border-radius:14px;background:rgba(30,30,30,.92);color:#fff;font-size:14px;font-weight:600;text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;width:250px}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+</style></head><body>
+<div class="top">
+  <svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 3h22M1 10h22M1 17h22" stroke="#333" stroke-width="2.4" stroke-linecap="round"/></svg>
+  <svg width="30" height="26" viewBox="0 0 30 26"><path d="M4 2h22a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H11l-6 5v-5H4a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3z" fill="#222"/><circle cx="9" cy="10.5" r="1.8" fill="#fff"/><circle cx="15" cy="10.5" r="1.8" fill="#fff"/><circle cx="21" cy="10.5" r="1.8" fill="#fff"/></svg>
+  <svg width="30" height="30" viewBox="0 0 30 30"><path d="M6 22c3-2 3-7 4-11 1-4 4-6 7-5 3 1 5 4 5 8 0 4 2 7 4 8z" fill="#222" transform="rotate(-18 15 15)"/><circle cx="12" cy="25" r="2.6" fill="#222"/><circle cx="23" cy="5" r="3.6" fill="#E53935"/></svg>
+  <svg width="22" height="20" viewBox="0 0 22 20"><path d="M3 10l8-7 8 7M3 17l8-7 8 7" stroke="#222" stroke-width="2.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  <span class="sp"></span>
+  <span class="nm">東大 太郎</span>
+  <span class="kb"><svg width="4" height="16" viewBox="0 0 4 16"><circle cx="2" cy="2" r="2" fill="#fff"/><circle cx="2" cy="8" r="2" fill="#fff"/><circle cx="2" cy="14" r="2" fill="#fff"/></svg></span>
+</div>
+
+<div class="sheet">
+  <h1>教養学部（前期課程） LA-MATH101 線形代数</h1>
+  <div class="row"><b>課題提出</b><div class="red">※編集後は、ページ下の「提出する」ボタンをクリックしてください。</div></div>
+  <div class="row"><b>タイトル</b><div class="v">レポート課題①</div></div>
+  <div class="row"><b>内容</b><div class="v p">添付ファイルに記載の問題について、解答をまとめて提出せよ。<br>途中の計算も、省略せずに書くこと。</div></div>
+  <div class="row"><b>添付ファイル</b><div class="v"><a class="f" href="#" data-t="サンプルなので、ファイルは開きません">2026線形代数_レポート課題①.pdf</a></div></div>
+  <div class="row"><b>提出期間</b><div class="v" id="kikan">　</div></div>
+  <div class="row"><b>再提出期限</b><div class="v">　</div></div>
+  <div class="row"><b>期間外提出</b><div class="v">不可</div></div>
+  <div class="row"><b>AI利用範囲</b><div class="v">T2: T1 + 議論・壁打ち<br><a class="u" href="#" data-t="サンプルです">記号及び用語の意味</a></div></div>
+</div>
+
+<div class="box"><h2>成果物提出</h2><div class="in">
+  <div class="lbl"><span>成果物タイトル</span></div>
+  <div class="lbl"><span></span><span>0 / 255 文字</span></div>
+  <input aria-label="成果物タイトル">
+  <div class="fl"><span class="ref">参照</span>ファイルが選択されていません。<button class="dk" data-t="サンプルです">取消</button></div>
+  <div class="cm">コメント(任意)</div><input aria-label="コメント">
+  <div class="add"><button class="dk" data-t="サンプルなので、ファイルは追加できません">ファイル追加</button></div>
+</div></div>
+
+<p class="note">上記内容でよろしければ「提出する」ボタンをクリックしてください。</p>
+<button class="big" id="back">保存せずに前の画面に戻る</button>
+<button class="big" data-t="これはデモです。&lt;br&gt;本物のUTOLなら、ここで提出されます">提出する</button>
+<div class="dl">このページのダイレクトリンク</div>
+<div class="dlr"><input readonly value="https://utol.ecc.u-tokyo.ac.jp/lms/course/report/submission?idnumber=sample"><button class="dk" data-t="サンプルです">選択</button></div>
+
+<div class="foot"><b>東京大学情報基盤センター</b><small>Information Technology Center, The University of Tokyo</small>
+<p>｜ Cookie情報 ｜ このサイトについて ｜ プライバシーポリシー<br>｜ ©The University of Tokyo, All rights reserved</p></div>
+
+<button class="topb" id="totop">Top</button>
+<div class="url">utol.ecc.u-tokyo.ac.jp</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  /* 提出期間：日課のいちばん近い締切（boot-demo.js と同じ計算）に合わせる */
+  var now=new Date();function p(n){return(n<10?'0':'')+n}
+  function at(d,h){var x=new Date(now);x.setDate(x.getDate()+d);x.setHours(h,0,0,0);return x}
+  var f=at(0,23);if(f-now<2*3600e3)f=at(1,23);var s=new Date(f);s.setDate(s.getDate()-14);s.setHours(9,0,0,0);
+  function d(x){return x.getFullYear()+'/'+p(x.getMonth()+1)+'/'+p(x.getDate())+' '+p(x.getHours())+':'+p(x.getMinutes())}
+  document.getElementById('kikan').textContent=d(s)+' 〜 '+d(f);
+  var t=document.getElementById('toast'),tm;
+  function toast(m){t.innerHTML=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},1800)}
+  document.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(b){e.preventDefault();toast(b.getAttribute('data-t'))}});
+  document.getElementById('back').onclick=function(){try{sessionStorage.setItem('nikka.back','1')}catch(e){}if(history.length>1)history.back();else location.href='index.html'};
+  document.getElementById('totop').onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+})();
+</script>
+</body></html>

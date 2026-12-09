@@ -234,9 +234,9 @@ body.list #pg{display:none}
 .op-fd{font-size:26px;line-height:1.55;color:#55535F;margin-top:10px}
 .op-tl{position:absolute;left:96px;width:1408px;top:624px;height:46px}
 .op-tl .op-seg{position:absolute;top:0;height:8px;border-radius:4px}
-.op-s1{left:0;width:511px;background:#7ED3A2}
-.op-s2{left:519px;width:733px;background:#1F9D57}
-.op-s3{left:1260px;width:148px;background:#123A2C}
+.op-s1{left:0;width:586px;background:#7ED3A2}
+.op-s2{left:594px;width:659px;background:#1F9D57}
+.op-s3{left:1261px;width:147px;background:#123A2C}
 .op-tl .op-sl{position:absolute;top:18px;font-size:19px;font-weight:700;color:#55535F}
 .op-dot{position:absolute;top:-7px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #1F9D57;box-shadow:0 0 0 0 rgba(31,157,87,.45);animation:op-walk 24s linear infinite,pulse 1.8s ease-out infinite}
 @keyframes op-walk{0%{left:-11px}92%{left:1397px;opacity:1}96%{left:1397px;opacity:0}100%{left:-11px;opacity:0}}
@@ -330,299 +330,557 @@ OpenAI Student Collectiveは、OpenAIの公式プログラムです。東京大�
   <div class="glowbg"></div>
   <div class="lab">18:45〜20:30</div>
   <div class="h1">今日の流れ</div>
-  <div class="card op-fc op-f1" data-a="300"><div class="icb"><i class="ic" data-i="chat"></i></div><div class="op-fh">説明<em>35分</em></div><div class="op-fd">前回までのおさらい<br>エージェントと、<br>サブエージェントの使い方</div></div>
-  <div class="card op-fc op-f2" data-a="700"><div class="icb"><i class="ic" data-i="laptop"></i></div><div class="op-fh">作る<em>50分</em></div><div class="op-fd">Studio Sessionで、<br>自由に作る</div></div>
+  <div class="card op-fc op-f1" data-a="300"><div class="icb"><i class="ic" data-i="chat"></i></div><div class="op-fh">説明<em>40分</em></div><div class="op-fd">前回までのおさらい<br>エージェントと、<br>サブエージェントの使い方</div></div>
+  <div class="card op-fc op-f2" data-a="700"><div class="icb"><i class="ic" data-i="laptop"></i></div><div class="op-fh">作る<em>45分</em></div><div class="op-fd">Studio Sessionで、<br>自由に作る</div></div>
   <div class="card op-fc op-f3" data-a="1100"><div class="icb"><i class="ic" data-i="share"></i></div><div class="op-fh">見せ合う<em>10分</em></div><div class="op-fd">できたところまでで<br>大丈夫です</div></div>
   <div class="op-tl" data-a="1400">
     <div class="op-seg op-s1"></div><div class="op-seg op-s2"></div><div class="op-seg op-s3"></div>
-    <div class="op-sl" style="left:0">説明</div><div class="op-sl" style="left:519px">作る</div><div class="op-sl" style="left:1260px">見せ合う</div>
+    <div class="op-sl" style="left:0">説明</div><div class="op-sl" style="left:594px">作る</div><div class="op-sl" style="left:1261px">見せ合う</div>
     <div class="op-dot"></div>
   </div>
   <div class="bar" data-a="1700">説明は短く。作る時間を、長くとります。</div>
   <aside class="note">【今日の流れ】
-（前嵩西）今日の流れです。はじめの35分ほどで説明をして、そのあと50分、自由に作ります。
+（前嵩西）今日の流れです。はじめの40分ほどで説明をして、そのあと45分、自由に作ります。
 最後の10分で、作ったものを見せ合います。説明は短くして、作る時間を長くとります。
-中文：三张卡进页自动依次出来，不用点。卡下的细时间轴按 35：50：10 的比例画，小点 24 秒走一趟。</aside>
+中文：三张卡进页自动依次出来，不用点。卡下的细时间轴按 40：45：10 的比例画（12/8 おさらい加长，从 35：50 改），小点 24 秒走一趟。</aside>
 </section>
 
 
 <style>
-/* ---------- o-top：4枚のカード ---------- */
-.os-tc{width:690px;height:250px;display:flex;align-items:center;gap:30px;padding:0 34px}
-.os-tc1{left:96px;top:262px}.os-tc2{left:814px;top:262px}
-.os-tc3{left:96px;top:540px}.os-tc4{left:814px;top:540px}
-.os-no{font-size:20px;font-weight:700;color:#1F9D57;letter-spacing:.08em}
-.os-tt{font-size:32px;font-weight:700;line-height:1.3;margin-top:4px;white-space:nowrap}
-.os-td{font-size:23px;line-height:1.55;color:#55535F;margin-top:10px}
-.os-sc{position:relative;width:180px;height:180px;border-radius:30px;background:#D4EEDD;flex:none;overflow:hidden}
-.os-sc .os-k{position:absolute;inset:0}
-/* 1 フォルダに紙が並んで入っていく */
-.os-pp{position:absolute;left:68px;top:36px;width:44px;height:54px;background:#fff linear-gradient(#1F9D57,#1F9D57) 8px 12px/22px 4px no-repeat;border:3px solid #123A2C;border-radius:6px;animation:os-pp 3.6s ease-in-out infinite both}
-.os-pp::after{content:"";position:absolute;left:5px;top:20px;width:26px;height:4px;border-radius:2px;background:#CFCBC0;box-shadow:0 9px 0 #CFCBC0}
-.os-pp.p1{--sx:-46px;--sr:-20deg}
-.os-pp.p2{--sx:40px;--sr:16deg;animation-delay:1.2s}
-.os-pp.p3{--sx:-10px;--sr:-8deg;animation-delay:2.4s}
-@keyframes os-pp{0%{transform:translate(var(--sx),-64px) rotate(var(--sr));opacity:0}
- 14%{opacity:1}
- 45%{transform:translate(0,0) rotate(0);opacity:1}
- 74%{transform:translate(0,46px) rotate(0);opacity:1}
- 84%,100%{transform:translate(0,46px);opacity:0}}
-/* 2 ブラウザ：カーソルが1行ずつ開いていく */
-.os-br{position:absolute;left:18px;top:24px;width:144px;height:124px;background:#fff;border:3px solid #123A2C;border-radius:12px;overflow:hidden}
-.os-bt{height:21px;border-bottom:3px solid #123A2C;background:radial-gradient(circle at 12px 9px,#123A2C 3px,transparent 3.5px),radial-gradient(circle at 24px 9px,#123A2C 3px,transparent 3.5px),radial-gradient(circle at 36px 9px,#123A2C 3px,transparent 3.5px)}
-.os-rw{position:absolute;left:12px;width:114px;height:18px;border-radius:6px;background:#E6E4DD}
-.os-rw.r1{top:32px;animation:os-r1 4.8s infinite}.os-rw.r2{top:58px;animation:os-r2 4.8s infinite}.os-rw.r3{top:84px;animation:os-r3 4.8s infinite}
-@keyframes os-r1{0%,21%{background:#E6E4DD}24%,88%{background:#1F9D57}96%,100%{background:#E6E4DD}}
-@keyframes os-r2{0%,46%{background:#E6E4DD}49%,88%{background:#1F9D57}96%,100%{background:#E6E4DD}}
-@keyframes os-r3{0%,71%{background:#E6E4DD}74%,88%{background:#1F9D57}96%,100%{background:#E6E4DD}}
-.os-cur{position:absolute;left:0;top:0;width:36px;height:36px;color:#123A2C;transform-origin:7px 4px;animation:os-cur 4.8s ease-in-out infinite}
-.os-cur svg{width:36px;height:36px;fill:#fff;stroke-width:2.2}
-@keyframes os-cur{0%{transform:translate(140px,150px)}
- 16%{transform:translate(104px,62px)}20%{transform:translate(104px,62px) scale(.8)}24%{transform:translate(104px,62px)}
- 41%{transform:translate(104px,88px)}45%{transform:translate(104px,88px) scale(.8)}49%{transform:translate(104px,88px)}
- 66%{transform:translate(104px,114px)}70%{transform:translate(104px,114px) scale(.8)}74%,88%{transform:translate(104px,114px)}
- 100%{transform:translate(140px,150px)}}
-/* 3 アプリ：小さな画面が1つずつ組み上がる */
-.os-win{position:absolute;left:18px;top:20px;width:144px;height:140px;background:#fff;border:3px solid #123A2C;border-radius:12px;overflow:hidden}
-.os-win .os-bt{height:21px}
-.os-bk{position:absolute;opacity:0}
-.os-bk.b1{left:10px;top:30px;width:118px;height:14px;border-radius:4px;background:#123A2C;animation:os-b1 5s infinite}
-.os-bk.b2{left:10px;top:52px;width:52px;height:44px;border-radius:7px;background:#8FD3A8;animation:os-b2 5s infinite}
-.os-bk.b3{left:70px;top:54px;width:58px;height:9px;border-radius:4px;background:#CFCBC0;box-shadow:0 15px 0 #CFCBC0;animation:os-b3 5s infinite}
-.os-bk.b4{left:70px;top:80px;width:58px;height:16px;border-radius:8px;background:#1F9D57;animation:os-b4 5s infinite}
-.os-bk.b5{left:10px;top:104px;width:118px;height:12px;border-radius:4px;background:#E6E4DD;animation:os-b5 5s infinite}
-@keyframes os-b1{0%,4%{opacity:0;transform:scale(.4)}12%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
-@keyframes os-b2{0%,16%{opacity:0;transform:scale(.4)}24%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
-@keyframes os-b3{0%,28%{opacity:0;transform:scale(.4)}36%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
-@keyframes os-b4{0%,40%{opacity:0;transform:scale(.4)}48%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
-@keyframes os-b5{0%,52%{opacity:0;transform:scale(.4)}60%,86%{opacity:1;transform:none}94%,100%{opacity:0}}
-/* 4 チャット：吹き出しの中で3つの点が跳ねる */
-.os-ub{position:absolute;left:70px;top:30px;width:92px;height:44px;border-radius:18px 18px 4px 18px;background:#1F9D57 linear-gradient(#fff,#fff) 16px 13px/56px 5px no-repeat;animation:bob 3.6s ease-in-out infinite}
-.os-ub::after{content:"";position:absolute;left:16px;top:25px;width:36px;height:5px;border-radius:3px;background:#fff}
-.os-rb{position:absolute;left:18px;top:94px;width:112px;height:58px;border-radius:18px 18px 18px 4px;background:#fff;border:3px solid #123A2C;display:flex;align-items:center;justify-content:center;gap:9px}
-.os-rb i,.os-ty i{width:11px;height:11px;border-radius:50%;background:#123A2C;animation:os-dot 1.2s ease-in-out infinite}
-.os-rb i:nth-child(2),.os-ty i:nth-child(2){animation-delay:.18s}
-.os-rb i:nth-child(3),.os-ty i:nth-child(3){animation-delay:.36s}
-@keyframes os-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-9px);opacity:1}}
+/* ---------- 共通 ---------- */
+.os-tag{display:inline-flex;align-items:center;gap:8px;margin-left:14px;padding:5px 16px 5px 8px;border-radius:999px;background:#123A2C;color:#fff;font-size:21px;font-weight:700;vertical-align:2px;white-space:nowrap}
+.os-tag .ic{width:28px;height:28px;padding:4px;border-radius:50%;background:#2BC46F;color:#fff}
+.os-av{flex:none;width:52px;height:52px;border-radius:16px;background:#123A2C;color:#fff;display:flex;align-items:center;justify-content:center}
+.os-av .ic{width:30px;height:30px}
+.os-real{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:rgba(18,58,44,.82);color:#fff;font-size:16px;font-weight:700;white-space:nowrap}
+.os-real .ic{width:18px;height:18px}
+.os-shot{position:absolute;overflow:hidden;padding:0;border-radius:28px}
+.os-shot img{display:block;width:100%;height:auto}
+@keyframes os-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes os-tap{0%{transform:translate(-50%,-50%) scale(.3);opacity:.9}70%,100%{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@keyframes os-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 
-/* ---------- o-seiri：整理の前とあと ---------- */
-.os-bf{left:96px;top:250px;width:700px;height:410px;padding:24px}
-.os-af{left:904px;top:250px;width:600px;height:410px;padding:24px}
-.os-vp{position:relative;height:300px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:inset 0 0 0 2px #E6E4DD}
-.os-vp img{position:absolute;display:block}
-.os-pan{left:-110px;top:0;width:880px;height:auto;animation:os-pan 9s ease-in-out infinite alternate}
-@keyframes os-pan{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-130px)}}
-.os-af .os-vp img{left:0;top:0;width:552px;height:310px}
-.os-af .os-vp{height:300px}
-.os-cap{margin-top:22px;font-size:28px;font-weight:700;display:flex;align-items:center;gap:14px}
-.os-cap .pill{font-size:19px;padding:4px 14px}
-.os-cap .os-gray{background:#8C8A80}
-.os-ar{position:absolute;left:800px;top:410px;width:100px;height:60px}
-.os-ar .ln{stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.os-ar .fl{animation-duration:1.4s}
+/* ---------- o-vs：ふだんのChatGPT ⊂ Codex ---------- */
+#o-vs .os-sup{position:absolute;left:120px;top:222px;width:1360px;height:416px;border-radius:208px;background:#D4EEDD;box-shadow:0 0 0 8px rgba(255,255,255,.85),0 14px 40px rgba(18,58,44,.12);transform:scale(.3);transform-origin:330px 208px;transition:opacity .5s ease,transform 1s cubic-bezier(.2,.9,.3,1.05)}
+#o-vs .os-sup::before{content:"";position:absolute;inset:-16px;border-radius:224px;border:3px dashed #1F9D57;opacity:.7}
+.os-gpt{position:absolute;left:156px;top:242px;width:376px;height:376px;border-radius:50%;background:#fff;border:4px solid #123A2C;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2;box-shadow:0 10px 30px rgba(18,58,44,.12)}
+.os-gpt h3{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;white-space:nowrap}
+.os-gpt h3 .ic{width:36px;height:36px;color:#55535F}
+.os-gpt ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.os-gpt li{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;white-space:nowrap}
+.os-gpt li .ic{width:28px;height:28px;padding:5px;box-sizing:content-box;border-radius:10px;background:#F1EFE9;color:#123A2C}
+.os-cx{position:absolute;left:620px;top:250px;z-index:2}
+.os-cxh{display:flex;align-items:center;gap:16px;font-size:48px;font-weight:800;color:#123A2C}
+.os-cxh .icb{width:62px;height:62px;border-radius:20px;background:#123A2C;color:#fff}.os-cxh .icb .ic{width:38px;height:38px}
+.os-cxs{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:27px;font-weight:700;white-space:nowrap}
+.os-cxs .ic{width:34px;height:34px;color:#1F9D57;transform:rotate(180deg);animation:os-nudge 1.6s ease-in-out infinite}
+@keyframes os-nudge{50%{transform:rotate(180deg) translateX(8px)}}
+.os-cxp{position:absolute;left:620px;top:384px;font-size:24px;font-weight:800;color:#1F9D57;white-space:nowrap;z-index:2}
+.os-exg{position:absolute;left:620px;top:424px;display:grid;grid-template-columns:repeat(2,360px);gap:12px 18px;z-index:2}
+.os-ex{display:flex;align-items:center;gap:14px;height:56px;padding:0 18px;border-radius:18px;background:#fff;box-shadow:0 6px 16px rgba(18,58,44,.10);font-size:25px;font-weight:700;white-space:nowrap}
+.os-ex .ic{width:34px;height:34px;color:#1F9D57}
+.os-exg .os-ex{opacity:0}
+#o-vs .os-exg.shown .os-ex{animation:os-pop .5s cubic-bezier(.2,.9,.3,1.3) both}
+#o-vs .os-exg.shown .os-ex:nth-child(2){animation-delay:.15s}#o-vs .os-exg.shown .os-ex:nth-child(3){animation-delay:.3s}#o-vs .os-exg.shown .os-ex:nth-child(4){animation-delay:.45s}
+/* 12/8 夜：最後に「ChatGPT ⊂ Codex」（部分集合の記号） */
+.os-sub{position:absolute;right:150px;top:252px;display:flex;align-items:center;gap:14px;padding:10px 30px 12px;border-radius:999px;background:#123A2C;color:#fff;z-index:4;box-shadow:0 10px 28px rgba(18,58,44,.25)}
+.os-sub span{font-size:34px;font-weight:800;letter-spacing:-.01em}
+.os-sub b{font-size:58px;font-weight:500;line-height:1;color:#7EE2A8;margin-top:-6px;font-family:"STIX Two Math","Cambria Math","Times New Roman",serif}
+#o-vs .os-sub{transform:scale(.6)}#o-vs .os-sub.shown{transform:none;transition:opacity .4s,transform .6s cubic-bezier(.2,.9,.3,1.4)}
+.os-more{position:absolute;left:620px;top:568px;display:flex;align-items:center;gap:14px;z-index:2;color:#55535F}
+.os-more b{font-size:22px;font-weight:700;margin-right:4px;white-space:nowrap}
+.os-more .ic{width:34px;height:34px;opacity:.45}
+.os-more i:last-child{opacity:.45;font-style:normal;font-size:26px;font-weight:800;letter-spacing:.1em}
+#o-vs .os-more.shown .ic{animation:os-pop .5s both,bob 3.6s ease-in-out infinite}
+#o-vs .os-more.shown .ic:nth-of-type(2){animation-delay:.7s,1.2s}#o-vs .os-more.shown .ic:nth-of-type(3){animation-delay:.8s,1.5s}#o-vs .os-more.shown .ic:nth-of-type(4){animation-delay:.9s,1.8s}#o-vs .os-more.shown .ic:nth-of-type(5){animation-delay:1s,2.1s}#o-vs .os-more.shown .ic:nth-of-type(6){animation-delay:1.1s,2.4s}#o-vs .os-more.shown .ic:nth-of-type(1){animation-delay:.6s,.9s}
 
-/* ---------- o-utol：動画と3ステップ ---------- */
-.os-vc{left:96px;top:245px;width:928px;height:547px;padding:14px;border-radius:30px}
-.os-vc video{display:block;width:900px;height:519px;border-radius:18px;background:#e9e7e0;pointer-events:none}
-.os-vc .tag-tmp{right:28px;bottom:26px;background:rgba(18,58,44,.78);color:#fff}
-.os-st{left:1064px;top:245px;width:440px;height:392px;padding:34px 30px}
-.os-stl{position:absolute;left:30px;top:34px;width:56px;height:290px;overflow:visible}
-.os-stl .ln{stroke:#D4EEDD;stroke-width:6}
-.os-step{position:relative;display:flex;align-items:center;gap:20px;height:56px;margin-bottom:61px}
-.os-step:last-child{margin-bottom:0}
-.os-step b{flex:none;width:56px;height:56px;border-radius:50%;background:#1F9D57;color:#fff;font-size:28px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pulse 2.4s ease-out infinite}
-.os-step:nth-child(3) b{animation-delay:.8s}.os-step:nth-child(4) b{animation-delay:1.6s}
-.os-step span{font-size:28px;font-weight:700;line-height:1.35;white-space:nowrap}
-.os-end{position:absolute;left:1064px;top:662px;width:440px;height:130px;border-radius:24px;background:#123A2C;color:#fff;font-size:29px;font-weight:700;line-height:1.5;display:flex;align-items:center;justify-content:center;text-align:center}
+/* ---------- o-seiri：本物の会話と、本物のフォルダ ---------- */
+.os-sf{left:96px;top:214px;width:880px;height:466px}
+.os-st{position:absolute;left:0;top:0;width:880px;scroll-behavior:smooth}
+/* 12/8 夜：左の会話は、話しながら自分でスクロールする（トラックパッド・ホイール） */
+#o-seiri .os-st{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(18,58,44,.35) transparent}
+@keyframes os-sc0{0%{transform:translateY(0)}100%{transform:translateY(-369px)}}
+@keyframes os-sc1{0%{transform:translateY(-369px)}14%,30%{transform:translateY(-835px)}100%{transform:translateY(-1091px)}}
+@keyframes os-sc2{0%{transform:translateY(-1091px)}20%,40%{transform:translateY(-1557px)}100%{transform:translateY(-1607px)}}
+.os-sf .os-real{right:18px;bottom:16px}
+.os-fd{left:1006px;top:264px;width:498px;height:290px;padding:12px;border-radius:28px}
+.os-fd video,.os-fd img{position:absolute;left:12px;top:12px;width:474px;border-radius:16px;transition:opacity .8s ease}
+.os-fd video{height:234px;top:40px;object-fit:cover;pointer-events:none}
+.os-fd img{height:266px;opacity:0}
+#o-seiri:has(.os-k1.shown) .os-fd img{opacity:1}
+#o-seiri:has(.os-k1.shown) .os-fd video{opacity:0}
+.os-fd .os-real{left:24px;top:-16px}
+.os-fd .os-real.r2{opacity:0;transition:opacity .6s}
+#o-seiri:has(.os-k1.shown) .os-fd .os-real.r1{opacity:0}
+#o-seiri:has(.os-k1.shown) .os-fd .os-real.r2{opacity:1}
+.os-k{position:absolute;width:1px;height:1px;left:0;top:0}
 
-/* ---------- o-works：作品が横に流れる ---------- */
-.os-wsub{position:absolute;left:96px;top:214px}
-.os-mq{position:absolute;left:0;right:0;top:300px;height:470px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.os-tr{position:absolute;left:0;top:10px;display:flex;gap:36px;width:max-content;animation:os-mq 28s linear infinite}
-@keyframes os-mq{to{transform:translateX(-3744px)}}
-.os-wc{position:relative;flex:none;width:588px;height:440px;padding:14px;background:#fff;border-radius:30px;box-shadow:0 10px 30px rgba(18,58,44,.10)}
-.os-wc img{display:block;width:560px;height:350px;border-radius:18px;object-fit:cover;box-shadow:inset 0 0 0 1px #E6E4DD}
-.os-wc div{margin-top:20px;padding:0 10px;font-size:30px;font-weight:700}
+/* ---------- o-utol：本物の時間割を、1つずつ開く ---------- */
+.os-ul{left:96px;top:214px;width:920px;height:476px}
+.os-ul img{position:absolute;left:0;top:0;width:920px;height:476px}
+.os-uv{position:absolute;border-radius:6px;box-shadow:inset 0 0 0 3px #1F9D57;background:rgba(43,196,111,.16);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+.os-uv.on{opacity:1;transform:none}
+.os-uc{position:absolute;left:0;top:0;width:34px;height:34px;color:#123A2C;transition:transform .6s cubic-bezier(.4,0,.2,1);z-index:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.os-uc .ic{width:34px;height:34px;fill:#fff}
+.os-urp{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(31,157,87,.45);opacity:0;z-index:2}
+.os-urp.go{animation:os-tap .7s ease-out}
+/* 12/8 夜：授業を開くたびに、その授業のページが出て、閉じる */
+.os-upop{position:absolute;left:50%;top:52%;width:440px;margin-left:-220px;margin-top:-120px;border-radius:16px;background:#fff;box-shadow:0 18px 50px rgba(18,58,44,.35),0 0 0 1px rgba(18,58,44,.1);overflow:hidden;z-index:4;opacity:0;transform:scale(.88) translateY(14px);transition:opacity .25s,transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.os-upop.on{opacity:1;transform:none}
+.os-uph{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#9EC3EE;color:#123A2C}
+.os-uph .ic{width:24px;height:24px}.os-uph b{font-size:24px;font-weight:800;white-space:nowrap}
+.os-upr{display:flex;justify-content:space-between;align-items:center;margin:0 20px;padding:13px 0;border-bottom:1px solid #E6E4DD;font-size:21px;font-weight:700}
+.os-upr em{font-style:normal;color:#8C8A80}.os-upr em.y{color:#E8590C}
+.os-upf{padding:12px 20px 14px;font-size:16px;font-weight:700;color:#8C8A80}
+.os-ucnt{position:absolute;right:20px;bottom:18px;z-index:3;padding:8px 18px;border-radius:16px;background:#123A2C;color:#fff;font-size:21px;font-weight:700;white-space:nowrap}
+.os-ucnt b{color:#7EE2A8;font-size:27px}
+.os-ul .os-real{left:20px;bottom:18px}
+.os-pn{left:1046px;width:458px;height:200px;padding:0 26px;display:flex;align-items:center;gap:20px}
+.os-pn .icb{width:68px;height:68px;border-radius:20px}.os-pn .icb .ic{width:38px;height:38px}
+.os-pn p{font-size:27px;font-weight:700;line-height:1.45;white-space:nowrap}
+.os-pn1{top:214px}.os-pn2{top:440px}
+.os-pn2 .icb{background:#FDE8E4;color:#C0392B}
 
-/* ---------- o-ask：チャット画面 ---------- */
+/* ---------- o-nikka：日課（スマホの中で動かす。最後は本物のUTOL） ---------- */
+.os-ph{left:200px;top:186px;width:336px;height:684px;border-radius:56px;background:#16181D;padding:13px;box-shadow:0 24px 60px rgba(18,58,44,.28)}
+.os-scr{position:relative;width:310px;height:658px;border-radius:44px;background:#F2F2F7;overflow:hidden;font-feature-settings:normal}
+.os-isl{position:absolute;left:50%;top:10px;width:96px;height:28px;margin-left:-48px;border-radius:14px;background:#000;z-index:12}
+.os-stb{position:absolute;left:30px;right:26px;top:14px;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700;z-index:9}
+.os-stb i{display:inline-block;width:24px;height:11px;border-radius:3px;border:2px solid #181724;position:relative}
+.os-stb i::after{content:"";position:absolute;left:1px;top:1px;width:15px;height:5px;background:#181724;border-radius:1px}
+.os-tdy{position:absolute;left:0;right:0;top:50px;bottom:0;padding:0 14px}
+.os-dt{font-size:13px;font-weight:700;color:#8C8A80}
+.os-ttl{font-size:28px;font-weight:800;margin:2px 0 10px}
+.os-nx{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.os-nxh{display:flex;justify-content:space-between;padding:6px 12px;background:#D35400;color:#fff;font-size:12px;font-weight:700}
+.os-nxb{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.os-nxb b{display:block;font-size:15px;white-space:nowrap}
+.os-nxb small,.os-it small{display:flex;align-items:center;gap:5px;font-size:11px;color:#8C8A80;font-weight:600;margin-top:2px;white-space:nowrap}
+.os-nxb small i,.os-it small i{width:7px;height:7px;border-radius:50%;background:#3B82F6}
+.os-cd{font-size:24px;font-weight:800;color:#D35400;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.os-gh{margin:12px 2px 5px;font-size:12px;font-weight:800;color:#55535F}
+.os-gh small{font-weight:600;color:#A3A096;margin-left:6px}
+.os-it{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:#fff}
+.os-it>i{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid #C9C7BF}
+.os-it>i.hot{border-color:#D35400}
+.os-it div{flex:1;min-width:0}
+.os-it b{display:block;font-size:14px;white-space:nowrap}
+.os-it em{font-style:normal;font-size:13px;font-weight:800;white-space:nowrap}
+.os-it em.hot{color:#D35400}
+.os-tab{position:absolute;left:14px;right:14px;bottom:16px;height:56px;border-radius:28px;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:space-around;z-index:5}
+.os-tab span{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:10px;font-weight:700;color:#8C8A80;padding:5px 14px;border-radius:20px}
+.os-tab span .ic{width:20px;height:20px}
+.os-tab span.on{background:#E8F0FE;color:#1A73E8}
+#o-nikka .os-nt{position:absolute;left:8px;right:8px;top:46px;z-index:10;padding:11px 12px;border-radius:20px;background:rgba(250,250,250,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;gap:10px;transform:translateY(-160px);opacity:1;transition:transform .7s cubic-bezier(.2,.9,.3,1.15),opacity .4s}
+.os-nt img{width:38px;height:38px;border-radius:10px;flex:none}
+.os-nt div{flex:1;min-width:0}
+.os-nt p{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#55535F}
+.os-nt b{display:block;font-size:15px;margin-top:2px}
+.os-nt small{display:block;font-size:12px;font-weight:600;color:#181724;margin-top:1px;white-space:nowrap}
+#o-nikka:has(.os-k2.shown) .os-nt{opacity:0!important;transform:translateY(-160px)!important}
+#o-nikka .os-tt{position:absolute;inset:0;z-index:6;background:#F2F2F7;padding:50px 12px 0;transform:translateX(100%);opacity:1;transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+.os-tg{position:relative;display:grid;grid-template-columns:20px repeat(5,1fr);grid-template-rows:22px repeat(5,62px);gap:4px;margin-top:6px}
+.os-tg .h{height:22px;font-size:12px;font-weight:800;color:#8C8A80;text-align:center}
+.os-tg .p{font-size:12px;font-weight:800;color:#A3A096;display:flex;align-items:center;justify-content:center}
+.os-tg .c{border-radius:9px;padding:5px 4px;font-size:10.5px;font-weight:700;line-height:1.25;color:#181724;overflow:hidden}
+.os-tg .c.sm{font-size:9px;padding:4px 3px}
+.os-tg .e{border-radius:9px;background:#E9E8EE}
+.os-tg .k{position:relative;box-shadow:inset 0 0 0 2px #3B82F6;overflow:visible}
+.os-tg .k::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;border-radius:50%;background:rgba(26,115,232,.35)}
+#o-nikka .os-tt.shown .os-tg .k::after{animation:os-tap 1.6s ease-out infinite}
+#o-nikka .os-sh{position:absolute;inset:0;z-index:7;background:rgba(0,0,0,.3);transform:none}
+.os-shp{position:absolute;left:0;right:0;bottom:0;height:318px;border-radius:26px 26px 0 0;background:#fff;padding:12px 18px 0;transform:translateY(100%);transition:transform .6s cubic-bezier(.3,.9,.3,1)}
+#o-nikka .os-sh.shown .os-shp{transform:none}
+.os-shp>i{display:block;width:40px;height:5px;border-radius:3px;background:#D9D6CC;margin:0 auto 12px}
+.os-shp h4{font-size:21px;white-space:nowrap}
+.os-shp>small{display:block;font-size:13px;font-weight:700;color:#8C8A80;margin-top:2px}
+.os-shc{margin-top:14px;padding:12px 14px;border-radius:14px;background:#F2F2F7}
+.os-shc b{display:block;font-size:16px}
+.os-shc small{display:block;font-size:12px;font-weight:700;color:#D35400;margin-top:3px}
+.os-btn{position:relative;margin-top:16px;height:50px;border-radius:25px;background:#1A73E8;color:#fff;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;animation:pulse 2s ease-out infinite}
+.os-btn .ic{width:18px;height:18px}
+.os-btn::after{content:"";position:absolute;left:62%;top:50%;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.55);opacity:0}
+#o-nikka .os-sh.shown .os-btn::after{animation:os-tap 1.6s ease-out .9s infinite}
+/* 本物のUTOL提出ページ（スマホ幅で撮ったもの） */
+#o-nikka .os-up{position:absolute;inset:0;z-index:11;background:#fff;transform:translateX(100%);opacity:1;transition:transform .6s cubic-bezier(.3,.9,.3,1);overflow:hidden}
+.os-up img{position:absolute;left:0;top:44px;width:310px;height:auto}
+#o-nikka.active .os-up.shown img{animation:os-upsc 7s ease-in-out 1.4s both}
+@keyframes os-upsc{0%,8%{transform:translateY(0)}100%{transform:translateY(-605px)}}
+.os-nr{position:absolute;left:660px;width:844px;height:118px;border-radius:28px;display:flex;align-items:center;gap:26px;padding:0 30px;opacity:.38;transition:opacity .5s,background .5s,box-shadow .5s}
+.os-nr b.n{flex:none;width:62px;height:62px;border-radius:50%;background:#123A2C;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center}
+.os-nr p{font-size:32px;font-weight:700;line-height:1.3;white-space:nowrap}
+.os-nr p small{display:block;font-size:22px;color:#55535F;margin-top:4px}
+.os-nr.r0{top:222px}.os-nr.r1{top:358px}.os-nr.r2{top:494px}.os-nr.r3{top:630px}
+#o-nikka:not(:has(.os-k1.shown)) .os-nr.r0,
+#o-nikka:has(.os-k1.shown):not(:has(.os-k2.shown)) .os-nr.r1,
+#o-nikka:has(.os-k2.shown):not(:has(.os-k3.shown)) .os-nr.r2,
+#o-nikka:has(.os-k3.shown) .os-nr.r3{opacity:1;background:#fff;box-shadow:0 10px 30px rgba(18,58,44,.10)}
+#o-nikka:not(:has(.os-k1.shown)) .os-nr.r0 b.n,
+#o-nikka:has(.os-k1.shown):not(:has(.os-k2.shown)) .os-nr.r1 b.n,
+#o-nikka:has(.os-k2.shown):not(:has(.os-k3.shown)) .os-nr.r2 b.n,
+#o-nikka:has(.os-k3.shown) .os-nr.r3 b.n{background:#1F9D57;animation:pulse 2.2s ease-out infinite}
+/* 12/8 夜：手機の中は本物の日課（390×772 で描いて縮める） */
+#o-nikka .os-scr{background:#FAF9F7}
+.os-live{position:absolute;left:0;top:44px;width:390px;height:772px;border:0;transform:scale(.7949);transform-origin:0 0;background:#FAF9F7}
+.os-rl{position:absolute;left:556px;top:832px;padding:4px 14px;border:0;border-radius:999px;background:rgba(18,58,44,.08);color:#55535F;font:700 14px/1.6 inherit;cursor:pointer;z-index:3}
+.os-rl:hover{background:rgba(18,58,44,.16)}
+#o-nikka .tag-tmp{left:690px;top:776px}
+#o-nikka .os-nr .os-real{position:static;margin-left:auto;align-self:center}
+
+/* ---------- o-how：本物の会話（スクロール）＋本物の録画 ---------- */
+.os-hf{left:96px;top:214px;width:860px;height:586px}
+.os-hs{position:absolute;left:0;top:0;width:860px;transition:transform 1s cubic-bezier(.4,0,.2,1)}
+.os-hs>div{position:relative}
+.os-hs img{display:block;width:860px;height:auto}
+#o-how:has(.os-hs .h2.shown) .os-hs{transform:translateY(-529px)}
+#o-how:has(.os-hs .h3.shown) .os-hs{transform:translateY(-585px)}
+.os-tip{position:absolute;left:16px;top:14px;width:224px;padding:10px 14px;border-radius:16px;background:#FFF3C4;color:#7A5B00;font-size:19px;font-weight:700;line-height:1.4;box-shadow:0 6px 16px rgba(122,91,0,.15)}
+.os-tip b{display:flex;align-items:center;gap:6px;font-size:16px}
+.os-tip b .ic{width:20px;height:20px}
+.os-hf>.os-real{right:18px;bottom:16px}
+.os-hv{left:986px;top:214px;width:518px;height:388px;padding:12px;border-radius:30px}
+.os-hv video{display:block;width:494px;height:285px;border-radius:18px;background:#e9e7e0;object-fit:cover;pointer-events:none}
+.os-hv p{margin:14px 8px 0;font-size:21px;font-weight:700;line-height:1.45;color:#123A2C}
+.os-hv .os-real{right:24px;top:24px}
+.os-hr{left:986px;top:626px;width:518px;height:150px;padding:0 26px;display:flex;align-items:center;gap:18px;font-size:25px;font-weight:700;line-height:1.4;white-space:nowrap}
+.os-hr .icb{width:64px;height:64px;border-radius:18px}.os-hr .icb .ic{width:36px;height:36px}
+
+/* ---------- o-abc：3つの案（本物のページを、その場でさわれる） ---------- */
+.os-ab{top:226px;width:430px;height:462px;padding:12px;border-radius:30px}
+.os-abi{height:378px;border-radius:20px;overflow:hidden;box-shadow:inset 0 0 0 1px #E6E4DD;position:relative;background:#fcfcf8}
+.os-abi iframe{position:absolute;left:0;top:0;width:580px;height:540px;border:0;transform:scale(.7);transform-origin:0 0}
+.os-ab div.l{display:flex;align-items:center;gap:12px;margin:14px 8px 0;font-size:25px;font-weight:700;white-space:nowrap}
+.os-ab div.l b{width:40px;height:40px;border-radius:12px;background:#123A2C;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.os-ab1{left:110px;--r:-2deg}.os-ab2{left:585px;--r:0deg}.os-ab3{left:1060px;--r:2deg}
+#o-abc .os-ab.shown{transform:rotate(var(--r))!important}
+.os-ok{position:absolute;right:-14px;top:-14px;width:64px;height:64px;border-radius:50%;background:#1F9D57;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(18,58,44,.25);opacity:0;transform:scale(.3);transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.os-ok .ic{width:36px;height:36px}
+#o-abc:has(.os-abk.shown) .os-ok{opacity:1;transform:none}
+#o-abc:has(.os-abk.shown) .os-ab2 .os-ok{transition-delay:.15s}#o-abc:has(.os-abk.shown) .os-ab3 .os-ok{transition-delay:.3s}
+#o-abc>.os-real{right:96px;top:150px}
+
+/* ---------- o-q：でも、スマホは？ ---------- */
+.os-qpc{left:120px;top:236px;width:620px;height:420px;padding:14px;border-radius:30px}
+.os-qpc .os-abi{height:392px}
+.os-qpc iframe{pointer-events:none}
+.os-qar{position:absolute;left:770px;top:410px;width:150px;height:60px;color:#1F9D57}
+.os-qar svg{width:150px;height:60px}
+.os-qph{left:950px;top:214px;width:236px;height:470px;border-radius:44px;background:#16181D;padding:10px;box-shadow:0 18px 40px rgba(18,58,44,.22)}
+.os-qph>div{position:relative;height:100%;border-radius:36px;background:#F2F2F7;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.os-qph>div::before{content:"";position:absolute;left:50%;top:9px;width:70px;height:20px;margin-left:-35px;border-radius:10px;background:#000}
+.os-qph b{font-size:150px;font-weight:800;color:#C9C7BF;line-height:1}
+.os-qn{position:absolute;left:10px;right:10px;top:40px;padding:10px;border-radius:16px;background:rgba(255,255,255,.95);box-shadow:0 8px 20px rgba(0,0,0,.15);display:flex;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.os-qn img{width:30px;height:30px;border-radius:8px}
+.os-qn small{display:block;font-size:11px;color:#8C8A80}
+.os-qw{position:absolute;left:1216px;width:288px;padding:20px 24px;border-radius:26px 26px 26px 6px;font-size:30px;font-weight:700;line-height:1.4}
+.os-qw1{top:260px}.os-qw2{top:420px}
+#o-q .bar{background:#E8590C}
+
+/* ---------- o-ask：チャット（イメージ） ---------- */
 .os-cw{left:310px;top:232px;width:980px;height:440px;border-radius:30px;overflow:hidden}
 .os-ch{height:60px;border-bottom:2px solid #ECEAE3;display:flex;align-items:center;gap:12px;padding:0 26px;font-size:22px;font-weight:700;color:#55535F;background:radial-gradient(circle at 30px 30px,#D9D6CC 7px,transparent 7.5px),radial-gradient(circle at 52px 30px,#D9D6CC 7px,transparent 7.5px),radial-gradient(circle at 74px 30px,#D9D6CC 7px,transparent 7.5px)}
 .os-ch .ic{margin-left:76px;width:26px;height:26px;color:#1F9D57}
+.os-ch .tag-tmp{position:static;margin-left:auto}
 .os-msgs{position:absolute;left:40px;right:40px;top:84px;height:260px;transition:opacity .5s}
 .os-msgs.out{opacity:0}
 .os-u,.os-a,.os-ty{position:absolute;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.2)}
 .os-u.in,.os-a.in,.os-ty.in{opacity:1;transform:none}
 .os-u{right:0;top:0;max-width:640px;padding:18px 28px;border-radius:28px 28px 6px 28px;background:#1F9D57;color:#fff;font-size:30px;font-weight:700;line-height:1.45}
 .os-a,.os-ty{left:0;top:118px;display:flex;align-items:flex-start;gap:16px}
-.os-av{flex:none;width:58px;height:58px;border-radius:18px;background:#D4EEDD;color:#123A2C;display:flex;align-items:center;justify-content:center}
-.os-av svg{width:34px;height:34px}
+.os-cw .os-av{width:58px;height:58px;border-radius:18px;background:#D4EEDD;color:#123A2C}
+.os-cw .os-av svg{width:34px;height:34px}
 .os-a p{max-width:700px;padding:18px 28px;border-radius:28px 28px 28px 6px;background:#F1EFE9;font-size:30px;font-weight:700;line-height:1.45}
 .os-ty p{display:flex;gap:10px;align-items:center;height:70px;padding:0 28px;border-radius:28px 28px 28px 6px;background:#F1EFE9}
-.os-ty i{background:#55535F}
+.os-ty i{width:11px;height:11px;border-radius:50%;background:#55535F;animation:os-dot 1.2s ease-in-out infinite}
+.os-ty i:nth-child(2){animation-delay:.18s}.os-ty i:nth-child(3){animation-delay:.36s}
+@keyframes os-dot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-9px);opacity:1}}
 .os-in{position:absolute;left:30px;right:30px;bottom:24px;height:64px;border-radius:32px;border:2px solid #E3E1DA;display:flex;align-items:center;padding:0 28px;font-size:23px;color:#A3A096}
 .os-in .caret{color:#1F9D57}
 .os-pg{position:absolute;left:0;right:0;display:flex;justify-content:center;gap:12px}
 .os-pg i{width:12px;height:12px;border-radius:50%;background:rgba(18,58,44,.22);transition:background .4s,width .4s}
 .os-pg i.on{width:34px;border-radius:6px;background:#1F9D57}
 #o-ask .os-pg{top:684px}
-#o-ask .bar{top:712px;bottom:auto;height:88px}
+#o-ask .bar{top:712px;bottom:auto;height:88px;gap:16px}
+#o-ask .bar img{width:52px;height:52px;border-radius:14px}
+#o-ask:has(.os-tie.shown) .os-bar1{opacity:0!important}
+#o-ask .os-tie{z-index:2;background:#E8590C}
+
 </style>
 
 
-<section class="sl bgG" id="o-top" data-title="おさらい：Codexでできること">
+<section class="sl bgG" id="o-vs" data-title="おさらい：ChatGPTとCodex">
   <div class="glowbg"></div>
   <div class="lab">前回までのおさらい</div>
-  <div class="h1">Codexは、聞くだけじゃない。作ってくれる。</div>
+  <div class="h1">ChatGPTとCodex、なにが違う？</div>
 
-  <div class="card os-tc os-tc1" data-f="1">
-    <div class="os-sc"><div class="os-pp p1"></div><div class="os-pp p2"></div><div class="os-pp p3"></div>
-      <svg class="os-k" viewBox="0 0 180 180" fill="none" stroke="#123A2C" stroke-width="4" stroke-linejoin="round">
-        <path d="M32 66h40l10 12h66v70H32z" fill="#BFE3CB"/>
-      </svg>
-      <svg class="os-k" viewBox="0 0 180 180" fill="none" stroke="#123A2C" stroke-width="4" stroke-linejoin="round" style="z-index:2">
-        <path d="M24 94h132l-8 54H32z" fill="#fff"/><path d="M70 114h40" stroke="#1F9D57" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <div><div class="os-no">01</div><div class="os-tt">ファイルを整理する</div><div class="os-td">散らかったフォルダを、<br>中身を見て分けてくれます</div></div>
+  <div class="os-sup" data-f="1"></div>
+  <div class="os-gpt" data-a="300">
+    <h3><i class="ic" data-i="chat"></i>ふだんのChatGPT</h3>
+    <ul>
+      <li><i class="ic" data-i="chat"></i>話を聞く</li>
+      <li><i class="ic" data-i="bulb"></i>相談にのる</li>
+      <li><i class="ic" data-i="pen"></i>文章を書く</li>
+      <li><i class="ic" data-i="search"></i>調べる</li>
+    </ul>
   </div>
 
-  <div class="card os-tc os-tc2" data-f="2">
-    <div class="os-sc"><div class="os-br"><div class="os-bt"></div><div class="os-rw r1"></div><div class="os-rw r2"></div><div class="os-rw r3"></div></div>
-      <i class="ic os-cur" data-i="cursor"></i></div>
-    <div><div class="os-no">02</div><div class="os-tt">ブラウザの作業を任せる</div><div class="os-td">サイトを開いて、読んで、<br>まとめてくれます</div></div>
+  <div class="os-cx" data-f="1">
+    <div class="os-cxh"><span class="icb"><i class="ic" data-i="agent"></i></span>Codex</div>
+    <div class="os-cxs"><i class="ic" data-i="arrow"></i>ChatGPTができることは、ぜんぶできる</div>
   </div>
+  <div class="os-cxp" data-f="2">そのうえで、パソコンの中を動かせる</div>
+  <div class="os-exg" data-f="2">
+    <div class="os-ex"><i class="ic" data-i="folder"></i>フォルダ・ファイル</div>
+    <div class="os-ex"><i class="ic" data-i="cursor"></i>ブラウザを動かす</div>
+    <div class="os-ex"><i class="ic" data-i="app"></i>ほかのアプリを使う</div>
+    <div class="os-ex"><i class="ic" data-i="spark"></i>アプリを作る</div>
+  </div>
+  <div class="os-more" data-f="2"><b>ほかにも</b><i class="ic" data-i="mail"></i><i class="ic" data-i="calendar"></i><i class="ic" data-i="slides"></i><i class="ic" data-i="video"></i><i class="ic" data-i="drive"></i><i class="ic" data-i="camera"></i><i>…</i></div>
 
-  <div class="card os-tc os-tc3" data-f="3">
-    <div class="os-sc"><div class="os-win"><div class="os-bt"></div><div class="os-bk b1"></div><div class="os-bk b2"></div><div class="os-bk b3"></div><div class="os-bk b4"></div><div class="os-bk b5"></div></div></div>
-    <div><div class="os-no">03</div><div class="os-tt">アプリを作る</div><div class="os-td">ほしいものを言えば、<br>その場で形にしてくれます</div></div>
-  </div>
-
-  <div class="card os-tc os-tc4" data-f="4">
-    <div class="os-sc"><div class="os-ub"></div><div class="os-rb"><i></i><i></i><i></i></div></div>
-    <div><div class="os-no">04</div><div class="os-tt">わからないことは、まず聞く</div><div class="os-td">使い方もエラーも、<br>気軽に聞けます</div></div>
-  </div>
+  <div class="bar" data-f="3">使い方は、ふだんの言葉で話しかけるだけ</div>
+  <div class="os-sub" data-f="4"><span>ChatGPT</span><b>⊂</b><span>Codex</span></div>
 
   <aside class="note">はじめての方もいるので、最初に少しだけおさらいをします。
-Codexは、質問に答えるだけではありません。ファイルを整理したり、ブラウザで作業したり、アプリを作ったり。実際に手を動かしてくれます。
-そして、わからないことがあったら、まずCodexに聞いてみてください。
-【中文】点一下出一张卡，共 4 下。给第一次来的人看全貌、来过的人当复习，这页不展开，后面四页各讲一样。</aside>
+ChatGPTは、みなさん使ったことがありますよね。話を聞いてくれる、相談にのってくれる、文章を書いてくれる、調べてくれる。
+（クリック）Codexは、このChatGPTができることを、ぜんぶできます。ChatGPTは、Codexの中にすっぽり入っています。
+（クリック）そのうえで、Codexはパソコンの中を動かせます。フォルダやファイルを整理する、ブラウザを動かす、ほかのアプリを使う、アプリを作る。ほかにも、いろいろできます。
+（クリック）しかも使い方は、ふだんの言葉で話しかけるだけです。
+（クリック）数学の記号で書くと、こうです。ChatGPTは、Codexの部分集合。
+【中文】12/8 晚第 3 版：框整体缩小，和下面横条拉开距离。进页白圈；点 1 绿框包住；点 2 Codex 多出来的事；点 3 横条「使い方は…」；点 4 右上角弹出「ChatGPT ⊂ Codex」（子集符号）。</aside>
 </section>
 
 
-<section class="sl bgG" id="o-seiri" data-title="おさらい①：ファイルの整理">
+<section class="sl bgG" id="o-seiri" data-title="おさらい 例1：フォルダの整理">
   <div class="glowbg"></div>
-  <div class="lab">おさらい①　ファイルの整理</div>
-  <div class="h1">ぐちゃぐちゃのフォルダも、任せられる</div>
+  <div class="lab">例1<span class="os-tag"><i class="ic" data-i="folder"></i>パソコンの中を動かせる</span></div>
+  <div class="h1">ダウンロードフォルダを、整理してもらう</div>
 
-  <div class="card os-bf" data-a="300">
-    <div class="os-vp"><img class="os-pan" src="img/seiri-before.jpg" alt="整理前のダウンロードフォルダ"></div>
-    <div class="os-cap"><span class="pill os-gray">前</span>整理前：ダウンロードに<span class="g" style="margin-left:-14px">1,762項目</span></div>
+  <div class="card os-shot os-sf" data-a="200">
+    <div class="os-st">
+      <img src="img/seiri-c1.jpg" alt="">
+      <img src="img/seiri-c2.jpg" alt="">
+      <img src="img/seiri-c3.jpg" alt="">
+    </div>
+    <span class="os-real"><i class="ic" data-i="chat"></i>実際の会話</span>
   </div>
 
-  <svg class="os-ar" viewBox="0 0 100 60" data-f="1">
-    <path class="ln" d="M10 30H86M70 14l16 16-16 16"/>
-    <path class="fl" d="M10 30H86"/>
-  </svg>
-
-  <div class="card os-af breathe" data-f="1">
-    <div class="os-vp"><img src="img/seiri-after.jpg" alt="整理したあとのフォルダ"></div>
-    <div class="os-cap"><span class="pill">後</span>整理したあと</div>
+  <div class="card os-fd" data-a="500">
+    <video src="img/seiri-before.mp4" muted loop playsinline></video>
+    <img src="img/seiri-after.jpg" alt="">
+    <span class="os-real r1"><i class="ic" data-i="folder"></i>整理する前</span>
+    <span class="os-real r2"><i class="ic" data-i="check"></i>整理したあと</span>
   </div>
 
-  <div class="bar" data-f="2">「まず案を出して」「元に戻せるようにして」と言えば、安心して任せられる</div>
+  <i class="os-k os-k1" data-f="1"></i>
+  <div class="bar" data-f="1">頼んだのは2回だけ。整理は、Codexが自分でやってくれた</div>
 
-  <aside class="note">これは、実際のダウンロードフォルダです。ファイルが1,762個もたまっていました。
-Codexに頼んだら、中身を見て、授業、写真、書類…とフォルダに分けてくれました。
-コツは、「まず案を出して」「元に戻せるようにして」とひとこと添えることです。そうすれば、安心して任せられます。
-【中文】第 1 下出右边「整理后」，第 2 下出底部横条。第 2 回讲过的例子，快速带过。</aside>
+  <aside class="note">1つ目の例です。右が、実際の僕のダウンロードフォルダです。ファイルが1,755個もたまっていました。
+左が、Codexとの実際の会話です。（スクロールしながら）「ぐちゃぐちゃなので、整理する前に、まず案を出して」と頼むと、まず中身を数えてくれます。そして、大学・授業、家庭教師、アプリ、写真…と、分け方の案を出してくれます。
+「その案で仕分けして。いつでも元に戻せるようにメモして」と言うと、本当にファイルを動かして、フォルダに分けてくれました。
+（クリック）右が、整理したあとです。僕が言ったのは、この2つだけ。実際に整理したのは、ぜんぶCodexです。これが「パソコンの中を動かせる」ということです。
+【中文】12/8 晚第 3 版（俊博：左边自己滑、右边一直在动）：左边真实对话不再自动滚，讲的时候用触控板／鼠标滚轮自己往下滑；右边「整理前」的 Finder 一直在滚动播放。只点 1 下：右边换成「整理后」，同时出横条「頼んだのは2回だけ。整理は、Codexが自分でやってくれた」。每次进页，左边回到最上面。</aside>
 </section>
 
 
-<section class="sl bgG" id="o-utol" data-title="おさらい②：ブラウザの作業">
+<section class="sl bgG" id="o-utol" data-title="おさらい 例2：UTOLの困りごと">
   <div class="glowbg"></div>
-  <div class="lab">おさらい②　ブラウザの作業</div>
-  <div class="h1">UTOLを開いて、締め切りを集めてもらう</div>
+  <div class="lab">例2　困りごとから</div>
+  <div class="h1">課題、出し忘れたことありませんか？</div>
 
-  <div class="card os-vc" data-a="200">
-    <video data-start="8" src="img/utol-demo.mp4" poster="img/utol-demo-poster.jpg" muted loop playsinline></video>
-    <span class="tag-tmp">実際の画面（一部ぼかし）</span>
+  <div class="card os-shot os-ul" data-a="300">
+    <img src="img/utol-jikanwari.jpg" alt="">
+    <div id="os-uvs"></div>
+    <div class="os-urp" id="os-urp"></div>
+    <div class="os-uc" id="os-uc"><i class="ic" data-i="cursor"></i></div>
+    <div class="os-upop" id="os-upop"><div class="os-uph"><i class="ic" data-i="doc"></i><b></b></div>
+      <div class="os-upr"><span>課題</span><em></em></div><div class="os-upr"><span>お知らせ</span><em></em></div>
+      <div class="os-upf">確認したら、閉じて、次の授業へ</div></div>
+    <span class="os-real"><i class="ic" data-i="eye"></i>実際のUTOL</span>
+    <div class="os-ucnt">開いた授業　<b id="os-ucn">0</b> / 9</div>
   </div>
 
-  <div class="card os-st" data-a="700">
-    <svg class="os-stl" viewBox="0 0 56 290"><path class="ln" d="M28 28V262"/><path class="fl" d="M28 28V262"/></svg>
-    <div class="os-step" data-a="900"><b>1</b><span>授業を1つずつ開いて</span></div>
-    <div class="os-step" data-a="1900"><b>2</b><span>課題と締め切りを読んで</span></div>
-    <div class="os-step" data-a="2900"><b>3</b><span>一覧にまとめる</span></div>
-  </div>
-  <div class="os-end" data-a="3900">頼んだのは、<br>最初のひとことだけ</div>
+  <div class="card os-pn os-pn1" data-f="1"><div class="icb"><i class="ic" data-i="search"></i></div><p>課題もお知らせも、<br>授業ごとにバラバラ</p></div>
+  <div class="card os-pn os-pn2" data-f="2"><div class="icb"><i class="ic" data-i="clock"></i></div><p>確認しても、<br>しばらくすると忘れる</p></div>
+  <div class="bar" data-f="3">ぜんぶまとめて、締切が近い順に見られたら…</div>
 
-  <aside class="note">次は、ブラウザの作業です。UTOLを開いて、授業ごとの課題と締め切りを集めてもらいました。
-Codexが授業を1つずつ開いて、課題と締め切りを読んで、最後に一覧にまとめてくれます。
-こちらが頼んだのは、最初のひとことだけです。
-【中文】录像约 49 秒、静音循环，不用等播完，讲完就点下一页。右边三步进页后自动一条条出来。点视频上也能翻页。</aside>
+  <aside class="note">2つ目の例です。みなさん、課題を出し忘れたことはありませんか？（手を挙げてもらう）
+これは、僕の実際のUTOLの時間割です。課題やお知らせを確かめるには、授業を1つずつ開いていくことになります。
+（クリック）課題もお知らせも、授業ごとにバラバラです。
+（クリック）しかも、確認しても、しばらくすると忘れてしまう。
+（クリック）ぜんぶまとめて、締切が近い順に見られたらいいのに。そう思って、アプリを作りました。
+【中文】12/8 第 2 版：左边换成俊博真的 UTOL 时间割截图（12/8 在他 Chrome 里截的，右上角名字已模糊）。光标在真截图上一门一门点（9 门），点过的格子变绿，右下角计数；12/8 晚加：每点一门，中间弹出那门课的小页面（課題／お知らせ 几件，数字是示意）停 1.5 秒再关，再点下一门，让大家看出「一门一门点进去看」有多麻烦。点完从头来。注意：UTOL 有「提出状況一覧」能看到一部分课题，所以痛点 1 写成「課題もお知らせも、授業ごとにバラバラ」，没写「看不到」。</aside>
 </section>
 
 
-<section class="sl bgG" id="o-works" data-title="おさらい③：アプリを作る">
+<section class="sl bgG" id="o-nikka" data-title="おさらい 例2：日課">
   <div class="glowbg"></div>
-  <div class="lab">おさらい③　アプリを作る</div>
-  <div class="h1">ほしいアプリを、その場で作れる</div>
-  <div class="sub os-wsub">第1回・第2回で作られたもの。ほかの作品は、サイトで見られます</div>
+  <div class="lab">例2<span class="os-tag"><i class="ic" data-i="app"></i>アプリを作れる</span></div>
+  <div class="h1">課題と時間割を、1つのアプリに</div>
+  <span class="tag-tmp">本物のアプリ（課題はサンプル）</span>
 
-  <div class="os-mq" data-a="300">
-    <div class="os-tr">
-      <div class="os-wc"><img src="img/orbit-1.webp" alt=""><div>Orbit</div></div>
-      <div class="os-wc"><img src="img/game-1.webp" alt=""><div>おみーの大冒険</div></div>
-      <div class="os-wc"><img src="img/kotonoha-1.webp" alt=""><div>言の葉</div></div>
-      <div class="os-wc"><img src="img/minpo-1.webp" alt=""><div>民法の学び</div></div>
-      <div class="os-wc"><img src="img/kyoyo-1.webp" alt=""><div>教養区分 二次対策室</div></div>
-      <div class="os-wc"><img src="img/yukichi-1.webp" alt=""><div>諭吉の最後</div></div>
-      <div class="os-wc" aria-hidden="true"><img src="img/orbit-1.webp" alt=""><div>Orbit</div></div>
-      <div class="os-wc" aria-hidden="true"><img src="img/game-1.webp" alt=""><div>おみーの大冒険</div></div>
-      <div class="os-wc" aria-hidden="true"><img src="img/kotonoha-1.webp" alt=""><div>言の葉</div></div>
-      <div class="os-wc" aria-hidden="true"><img src="img/minpo-1.webp" alt=""><div>民法の学び</div></div>
-      <div class="os-wc" aria-hidden="true"><img src="img/kyoyo-1.webp" alt=""><div>教養区分 二次対策室</div></div>
-      <div class="os-wc" aria-hidden="true"><img src="img/yukichi-1.webp" alt=""><div>諭吉の最後</div></div>
+  <div class="card os-ph" data-a="200">
+    <div class="os-scr">
+      <div class="os-isl"></div>
+      <div class="os-stb"><span>19:59</span><i></i></div>
+      
+      <iframe class="os-live" src="img/nikka-demo/index.html" title="日課（デモ）" loading="lazy" tabindex="-1"></iframe>
+      <div class="os-nt os-k1" data-f="1"><img src="img/nikka-icon.png" alt=""><div><p><span>日課</span><span>いま</span></p><b>締切まで、あと3時間</b><small>線形代数：レポート課題①（23:00）</small></div></div>
     </div>
   </div>
+  <i class="os-k os-k2" data-f="2"></i><i class="os-k os-k3" data-f="3"></i>
+  <button class="os-rl" type="button" title="最初の画面に戻す">最初に戻す</button>
 
-  <aside class="note">それから、アプリも作れます。これは、第1回と第2回のワークショップで作られたものです。
-ほしいものを言葉で伝えるだけで、その場で動くアプリができました。
-ほかの作品は、サイトで見られます。
-【中文】作品卡一直横着滚，不用点。可以随口挑一两个说是做什么的。</aside>
+  <div class="os-nr r0"><b class="n">1</b><p>次の締切が、ひと目でわかる<small>残り時間が、秒単位で減っていく</small></p></div>
+  <div class="os-nr r1"><b class="n">2</b><p>締切の3時間前に、通知が来る<small>UTOLだけでは、できないこと</small></p></div>
+  <div class="os-nr r2"><b class="n">3</b><p>時間割から、授業を開ける<small>授業ごとの課題が、すぐ見える</small></p></div>
+  <div class="os-nr r3"><b class="n">4</b><p>ボタン1つで、提出ページへ<small>UTOLの提出ページが、そのまま開く</small></p></div>
+
+  <aside class="note">それで作ったのが、この「日課」というアプリです。これは本物のアプリです（中の課題はサンプルです）。
+いちばん上に、次の締切が出ます。残り時間が秒単位で減っていきます。
+（クリック）締切の3時間前になると、こうやって通知が来ます。UTOLだけでは、これはできません。
+（クリック）（下の「時間割」をタップ）時間割からは、授業を開けます。
+（クリック）（「今日」に戻って課題をタップ →「UTOLで提出する」）ボタン1つで、UTOLの提出ページがそのまま開きます。探さなくていいんです。
+【中文】12/8 晚第 3 版：手机里是真的日課（复制进 img/nikka-demo/，数据换成示例课：線形代数・英語・中国語 等，截止时间按打开的时刻算，最近一个＝線形代数 レポート課題① 今晚 23:00）。可以直接用鼠标点：课题→详情→「UTOLで提出する」会打开照俊博手机截图做的示例 UTOL 提交页（名字换成「東大 太郎」，「提出する」只弹「これはデモです」）。点 1 下＝通知横幅（动画），点 2、3 下只点亮右边的说明，手机里怎么点由你。手机下方「最初に戻す」＝清空刚才点过的，回到今日画面；每次进这页也会自动回到今日。在手机里点过之后，键盘翻页照样能用。</aside>
 </section>
 
 
-<section class="sl bgG" id="o-ask" data-title="おさらい④：わからないこと">
+<section class="sl bgG" id="o-how" data-title="おさらい 例2：Codexに言ったこと">
   <div class="glowbg"></div>
-  <div class="lab">おさらい④　わからないこと</div>
-  <div class="h1">わからないことは、まずCodexに聞く</div>
+  <div class="lab">例2　どうやって作った？</div>
+  <div class="h1">Codexに言ったのは、この3つだけ</div>
+
+  <div class="card os-shot os-hf">
+    <div class="os-hs">
+      <div class="h1x" data-f="1"><img src="img/how-1.jpg" alt=""><div class="os-tip"><b><i class="ic" data-i="bulb"></i>コツ</b>作る前に、<br>一度言い直してもらう</div></div>
+      <div class="h2" data-f="2"><img src="img/how-2.jpg" alt=""></div>
+      <div class="h3" data-f="3"><img src="img/how-3.jpg" alt=""><div class="os-tip"><b><i class="ic" data-i="bulb"></i>コツ</b>案を3つくらい<br>出してもらうのも手</div></div>
+    </div>
+    <span class="os-real"><i class="ic" data-i="chat"></i>実際の会話</span>
+  </div>
+
+  <div class="card os-hv" data-f="2">
+    <video data-start="8" src="img/utol-demo-v3.mp4" poster="img/utol-demo-v3-poster.jpg" muted loop playsinline></video>
+    <span class="os-real"><i class="ic" data-i="eye"></i>実際の画面</span>
+    <p>Codexが自分でUTOLを開いて、<br>課題を集めているところ</p>
+  </div>
+  <div class="card os-hr" data-f="3"><div class="icb"><i class="ic" data-i="clock"></i></div>5〜10分で、3つの案ができた</div>
+
+  <aside class="note">では、どうやって作ったのか。Codexに言ったのは、この3つだけです。
+（クリック）まず、「こういうアプリを作ってほしい。作る前に、一度言い直して」。言い直してもらうと、ずれていないか確かめられます。
+（クリック）次に、「まずは作らずに、UTOLに入って、時間割から科目ごとに開いて、課題を確認して」。右の動画が実際の画面です。Codexが自分でブラウザを動かして、UTOLを読んでいます。
+（クリック）最後に、「この情報をもとに、アプリを作って」。5分から10分で、案が3つできました。案をいくつか出してもらうのも、おすすめです。
+【中文】12/8 第 2 版：左边换成真实 Codex 对话截图（从第 2 回的录屏「整屏备份.mp4」抽的帧，185/222/537 秒那三句），点一下出一句、往上滚。录屏原样（名字的模糊保留），标签改成「実際の画面」。注意：录屏里第 3 句没说「3つくらい」，所以「コツ」写成建议，不说成当时原话。</aside>
+</section>
+
+
+<section class="sl bgG" id="o-abc" data-title="おさらい 例2：3つの案">
+  <div class="glowbg"></div>
+  <div class="lab">例2　できたもの</div>
+  <div class="h1">3つの案が、もう動いている</div>
+  <span class="os-real"><i class="ic" data-i="cursor"></i>本物のページ。さわれます</span>
+
+  <div class="card os-ab os-ab1" data-a="300"><div class="os-abi"><iframe src="img/abc-a.html" title="A" loading="lazy"></iframe></div><div class="l"><b>A</b>締切リスト</div><span class="os-ok"><i class="ic" data-i="check"></i></span></div>
+  <div class="card os-ab os-ab2" data-a="650"><div class="os-abi"><iframe src="img/abc-b.html" title="B" loading="lazy"></iframe></div><div class="l"><b>B</b>週間カレンダー</div><span class="os-ok"><i class="ic" data-i="check"></i></span></div>
+  <div class="card os-ab os-ab3" data-a="1000"><div class="os-abi"><iframe src="img/abc-c.html" title="C" loading="lazy"></iframe></div><div class="l"><b>C</b>次の課題に集中</div><span class="os-ok"><i class="ic" data-i="check"></i></span></div>
+
+  <div class="bar os-abk" data-f="1">どれも、ちゃんと動く。気に入った案を育てたのが「日課」</div>
+
+  <aside class="note">できた3つの案です。締切のリスト、週ごとのカレンダー、次の課題だけに集中する画面。
+これは画像ではなく、本物のページです。（どれか1つ、絞り込みやチェックをさわって見せる）
+（クリック）どれも、本物の課題が入って、ちゃんと動きます。この中から気に入った案を選んで、少しずつ育てたのが、さっきの「日課」です。
+【中文】12/8 第 2 版：三张卡里嵌的是 Codex 当时做的 a/b/c.html 本身（从 ~/UTOL授業ボード/design-demos/20261102 复制到 img/abc-*.html），现场能点。点进卡里以后，键盘翻页照常能用（页面会把焦点拿回来）。</aside>
+</section>
+
+
+<section class="sl bgG" id="o-q" data-title="おさらい 例2：でも、スマホは？">
+  <div class="glowbg"></div>
+  <div class="lab">例2　ここで、つまずいた</div>
+  <div class="h1">でも、これはパソコンの画面</div>
+
+  <div class="card os-qpc" data-a="200"><div class="os-abi"><iframe src="img/abc-a.html" title="A" loading="lazy" tabindex="-1"></iframe></div></div>
+  <div class="os-qar" data-a="600"><svg viewBox="0 0 150 60"><path class="ln" d="M6 30H130"/><path class="fl" d="M6 30H130"/><path d="M118 16l18 14-18 14" fill="none" stroke="#1F9D57" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="card os-qph" data-a="700"><div><b>?</b><div class="os-qn" data-f="2"><img src="img/nikka-icon.png" alt=""><div>締切まで、あと3時間<small>こんな通知がほしい</small></div></div></div></div>
+
+  <div class="card os-qw os-qw1" data-f="1">スマホで<br>見たい</div>
+  <div class="card os-qw os-qw2" data-f="2">本当に<br>通知がほしい</div>
+  <div class="bar" data-f="3">…でも、どうやるの？ 難しそう？</div>
+
+  <aside class="note">でも、ここで困りました。これは、パソコンの画面ですよね。
+（クリック）スマホで見たい。
+（クリック）締切が近づいたら、本当に通知がほしい。
+（クリック）でも、どうやればいいのか、僕にはわかりませんでした。難しそうですよね。みなさんなら、どうしますか？
+【中文】12/8 新加的过渡页（俊博要的提问页）。左边还是真的 A 案（这里不能点），右边手机是问号；点 2 下手机上掉下一条想要的通知；点 3 下橙色横条抛问题，接下一页「问 Codex 就行」。</aside>
+</section>
+
+
+<section class="sl bgG" id="o-ask" data-title="おさらい 例2：困ったら聞く">
+  <div class="glowbg"></div>
+  <div class="lab">例2<span class="os-tag"><i class="ic" data-i="chat"></i>わからないことも、聞けばいい</span></div>
+  <div class="h1">わからないことも、Codexに聞く</div>
 
   <div class="card os-cw" data-a="200">
-    <div class="os-ch"><i class="ic" data-i="chat"></i>Codex</div>
+    <div class="os-ch"><i class="ic" data-i="chat"></i>Codex<span class="tag-tmp">イメージ</span></div>
     <div class="os-msgs"></div>
     <div class="os-in"><span class="caret">メッセージを入力</span></div>
   </div>
   <div class="os-pg"><i></i><i></i><i></i></div>
 
-  <div class="bar" data-a="900">プログラミングを知らなくても、ふだんの言葉で大丈夫</div>
+  <div class="bar os-bar1" data-a="900">プログラミングを知らなくても、ふだんの言葉で大丈夫</div>
+  <div class="bar os-tie" data-f="1"><img src="img/nikka-icon.png" alt="">さっきの「日課」は、こうしてできた</div>
 
-  <aside class="note">最後に、わからないことがあったら、まずCodexに聞いてください。
-何から始めればいいか、エラーが出たらどうするか。ぜんぶ、そのまま聞いて大丈夫です。
-プログラミングを知らなくても、ふだんの言葉で頼めば伝わります。
-【中文】聊天窗口自动循环三组问答（约 6 秒一组），不用点。说完这页就进今天的新内容。</aside>
+  <aside class="note">答えは、これもCodexに聞けばいい、です。
+「通知がちゃんと届くようにしたい」「スマホに入れたい」。わからないことを、そのまま聞きます。やり方を教えてくれて、設定まで一緒にやってくれます。エラーが出たときも同じです。プログラミングを知らなくても、ふだんの言葉で大丈夫です。
+（クリック）さっきの「日課」は、こうしてできました。
+【中文】聊天窗口自动循环三组问答（约 6 秒一组），不用点；标了イメージ（没有真实对话截图）。点 1 下横条换成橙色「さっきの日課は、こうしてできた」，接回日課那页。</aside>
 </section>
+
+
 
 <script>
 (function(){
-  const QA=[
-    ['何から始めればいい？','まず、ほしいものを一言で教えてください'],
-    ['エラーが出た。どうすればいい？','画面に出た文を、そのまま貼ってください'],
-    ['スマホでも見やすくして','スマホの幅に合わせて、並べ方を変えますね']
-  ];
-  let timers=[],n=0;
+  /* o-utol：本物の時間割の上で、授業を1つずつ開いていく（座標は元画像 1515×784 の px） */
+  const S=920/1515, CX=[277,481,686,890,1094], RY=[437,497,557,617,677];
+  const V=[[0,0],[0,1],[1,2],[1,3],[1,4],[2,1],[2,3],[2,4],[4,4]];   // [曜日, 時限]
+  const NM=[['有機材料化学','なし','1件'],['基礎熱力学','1件','なし'],['材料統計力学','なし','なし'],['無機材料化学','1件','2件'],['マテリアル工学概論','1件','1件'],['計測通論A','なし','1件'],['数学1A','2件','なし'],['生命科学概論','なし','1件'],['マテリアル工学自由研究','1件','なし']];   // 授業名・課題・お知らせ（イメージ）
+  const uvs=document.getElementById('os-uvs');let uv=[],timers=[];
+  if(uvs){V.forEach(([c,r])=>{const d=document.createElement('div');d.className='os-uv';
+      d.style.cssText=`left:${CX[c]*S}px;top:${RY[r]*S}px;width:${203*S}px;height:${58*S}px`;uvs.appendChild(d);uv.push(d)})}
   const later=(ms,f)=>timers.push(setTimeout(f,ms));
   const stop=()=>{timers.forEach(clearTimeout);timers=[]};
+  function utolLoop(){const cur=document.getElementById('os-uc'),n=document.getElementById('os-ucn'),rp=document.getElementById('os-urp');
+    uv.forEach(d=>d.classList.remove('on'));n.textContent='0';
+    const pop=document.getElementById('os-upop'),pb=pop.querySelector('b'),pe=pop.querySelectorAll('em');pop.classList.remove('on');
+    const T=2700;
+    V.forEach(([c,r],i)=>{const x=(CX[c]+100)*S,y=(RY[r]+20)*S,[nm,kd,os]=NM[i];
+      later(400+i*T,()=>{cur.style.transform=`translate(${x-6}px,${y-4}px)`});
+      later(1050+i*T,()=>{rp.style.left=x+'px';rp.style.top=y+'px';rp.classList.remove('go');void rp.offsetWidth;rp.classList.add('go');uv[i].classList.add('on');n.textContent=i+1});
+      later(1250+i*T,()=>{pb.textContent=nm;pe[0].textContent=kd;pe[0].className=kd==='なし'?'':'y';pe[1].textContent=os;pop.classList.add('on')});
+      later(2800+i*T,()=>pop.classList.remove('on'))});
+    later(400+V.length*T+2000,utolLoop)}
+  /* o-seiri：入るたびに、会話を一番上に戻す */
+  SLIDE_HOOKS['o-seiri']={enter(dir,sl){const st=sl&&sl.querySelector('.os-st');if(st){st.style.scrollBehavior='auto';st.scrollTop=0;st.style.scrollBehavior=''}}};
+  SLIDE_HOOKS['o-utol']={enter(){stop();utolLoop()},leave(){stop();const p=document.getElementById('os-upop');p&&p.classList.remove('on')}};
+
+  /* o-nikka：次の締切のカウントダウン */
+  let cdT=null;
+  /* o-nikka：「最初に戻す」で、手機の中の日課を最初の画面に */
+  document.addEventListener('click',e=>{const b=e.target.closest('#o-nikka .os-rl');if(!b)return;e.stopPropagation();const f=document.querySelector('#o-nikka .os-live');try{localStorage.setItem('nikka.reset','1')}catch(_){}if(f)f.src='img/nikka-demo/index.html?r='+Date.now()},true);
+  SLIDE_HOOKS['o-nikka']={enter(dir,sl){const f=sl&&sl.querySelector('.os-live');if(f&&f.dataset.used){try{localStorage.setItem('nikka.reset','1')}catch(_){}f.src='img/nikka-demo/index.html?r='+Date.now()}if(f)f.dataset.used=1;
+      const st=sl&&sl.querySelector('.os-stb span');const tick=()=>{const d=new Date();if(st)st.textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};tick();clearInterval(cdT);cdT=setInterval(tick,15000)},
+    leave(){clearInterval(cdT)}};
+
+  /* o-abc：カードの中をさわったあとも、矢印キーでページを送れるように、フォーカスを戻す */
+  addEventListener('blur',()=>setTimeout(()=>{const a=document.activeElement;if(a&&a.tagName==='IFRAME'&&a.closest('#o-abc,#o-q,#o-nikka')){a.blur();window.focus()}},0));
+
+  /* o-ask：チャットの3往復（イメージ） */
+  const QA=[
+    ['締切の通知が、ちゃんと届くようにしたい','やり方を説明しますね。設定も一緒に進めます'],
+    ['このアプリを、スマホに入れたい','ホーム画面に置く手順を、3つにまとめました'],
+    ['エラーが出た。どうすればいい？','画面に出た文を、そのまま貼ってください']
+  ];
+  let at=[],n=0;
+  const al=(ms,f)=>at.push(setTimeout(f,ms));
+  const ast=()=>{at.forEach(clearTimeout);at=[]};
   const av=()=>'<div class="os-av">'+(typeof icon==='function'?icon('agent'):'')+'</div>';
   function play(s){
     const box=s.querySelector('.os-msgs'),k=n%QA.length;n++;
@@ -631,16 +889,178 @@ Codexが授業を1つずつ開いて、課題と締め切りを読んで、最�
     box.innerHTML='<div class="os-u"></div><div class="os-ty">'+av()+'<p><i></i><i></i><i></i></p></div><div class="os-a">'+av()+'<p></p></div>';
     const u=box.querySelector('.os-u'),ty=box.querySelector('.os-ty'),a=box.querySelector('.os-a');
     u.textContent=QA[k][0];a.querySelector('p').textContent=QA[k][1];
-    later(300,()=>u.classList.add('in'));
-    later(1100,()=>ty.classList.add('in'));
-    later(2300,()=>{ty.style.display='none';a.classList.add('in')});
-    later(6300,()=>box.classList.add('out'));
-    later(6900,()=>play(s));
+    al(300,()=>u.classList.add('in'));
+    al(1100,()=>ty.classList.add('in'));
+    al(2300,()=>{ty.style.display='none';a.classList.add('in')});
+    al(6300,()=>box.classList.add('out'));
+    al(6900,()=>play(s));
   }
-  SLIDE_HOOKS['o-ask']={
-    enter(dir,s){stop();n=0;play(s)},
-    leave(s){stop();s.querySelector('.os-msgs').innerHTML=''}
-  };
+  SLIDE_HOOKS['o-ask']={enter(dir,s){ast();n=0;play(s)},leave(s){ast();s.querySelector('.os-msgs').innerHTML=''}};
+})();
+</script>
+
+
+<style>
+#o-core .s2-svg{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:visible;pointer-events:none}
+/* 線が描かれる */
+.s2-d{fill:none;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+#o-core .shown .s2-d{animation:s2-draw 1s cubic-bezier(.4,0,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes s2-draw{to{stroke-dashoffset:0}}
+/* 点がそっと出る */
+.s2-dot{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3)}
+#o-core .shown .s2-dot{animation:s2-pop .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes s2-pop{to{opacity:1;transform:none}}
+/* 葉の点がかすかに呼吸 */
+.s2-br{animation:s2-br 4.5s ease-in-out infinite}
+@keyframes s2-br{50%{opacity:.72}}
+/* 説明中は、ほかを薄く */
+#o-core .s2-lv{transition:opacity .6s}
+#o-core:has(.s2-k1.shown):not(:has(.s2-k2.shown)) .s2-lv{opacity:.18}
+#o-core .s2-glow{opacity:0;transition:opacity .6s}
+#o-core:has(.s2-k1.shown):not(:has(.s2-k2.shown)) .s2-glow{opacity:1}
+.s2-k{position:absolute;width:0;height:0;overflow:hidden}
+/* 今日：橙の点のまわりに波 */
+.s2-pulse{fill:none;stroke:#E8590C;stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+#o-core:has(.s2-k2.shown) .s2-pulse{animation:s2-pulse 2.2s ease-out infinite}
+@keyframes s2-pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
+/* 引き出し線 */
+.s2-ld{fill:none;stroke:#123A2C;stroke-width:1.5;opacity:.55;stroke-dasharray:1 1;stroke-dashoffset:1}
+#o-core .shown .s2-ld{animation:s2-draw .6s ease-out .15s both}
+.s2-ld.o{stroke:#E8590C;opacity:.8}
+/* 字 */
+.s2-tx{position:absolute;z-index:3;color:#123A2C}
+.s2-tag{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:800;letter-spacing:.08em;color:#1F9D57;white-space:nowrap}
+.s2-tag i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.s2-tx h4{font-size:40px;font-weight:800;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+.s2-tx p{font-size:22px;font-weight:700;line-height:1.4;color:#55535F;white-space:nowrap}
+.s2-cx{left:96px;top:446px}
+.s2-cx h4{font-size:64px;line-height:1.1;margin-top:4px}
+.s2-cx .s2-two{margin-top:18px}
+.s2-cx .s2-two div{font-size:30px;font-weight:800;line-height:1.45;white-space:nowrap;color:#181724}
+.s2-cx .s2-two em{font-style:normal;color:#1F9D57}
+.s2-sk{left:1080px;top:236px}
+.s2-sk .s2-tag{color:#55535F}
+.s2-ag{left:1080px;top:380px}
+.s2-ag .s2-tag{color:#E8590C}
+.s2-ot{left:1080px;top:530px;font-size:26px;font-weight:800;color:#55535F;white-space:nowrap}
+#o-core .s2-ag.shown{transition-delay:.2s}#o-core .s2-ot.shown{transition-delay:.4s}
+.s2-end{left:0;right:0;top:772px;display:flex;align-items:baseline;justify-content:center;gap:20px}
+.s2-end small{font-size:24px;font-weight:700;color:#55535F;white-space:nowrap}
+.s2-end b{font-size:46px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.s2-end b em{font-style:normal;color:#1F9D57}
+body.ov #o-core .s2-d,body.ov #o-core .s2-ld{animation:none!important;stroke-dashoffset:0}
+body.ov #o-core .s2-dot{animation:none!important;opacity:1;transform:none}
+</style>
+
+<section class="sl bgG" id="o-core" data-title="いちばん大事なこと（線の木）">
+  <div class="glowbg"></div>
+  <div class="lab">いちばん伝えたいこと</div>
+  <div class="h1">大事なのは、使い方より「やりたいこと」</div>
+
+  <svg class="s2-svg" viewBox="0 0 1600 900">
+    <defs>
+      <linearGradient id="s2-gr" x1="0" x2="1"><stop offset="0" stop-color="#123A2C" stop-opacity="0"/><stop offset=".5" stop-color="#123A2C" stop-opacity=".45"/><stop offset="1" stop-color="#123A2C" stop-opacity="0"/></linearGradient>
+    </defs>
+    
+    <g data-a="100">
+      <path class="s2-d" pathLength="1" d="M560 690H1040" stroke="url(#s2-gr)" stroke-width="2"/>
+      <g stroke="#123A2C" stroke-width="2" opacity=".45">
+        <path class="s2-d" pathLength="1" style="--d:.5s" d="M800 690Q790 716 752 736"/>
+        <path class="s2-d" pathLength="1" style="--d:.55s" d="M800 690Q810 716 848 736"/>
+        <path class="s2-d" pathLength="1" style="--d:.6s" d="M800 690V748"/>
+        <path class="s2-d" pathLength="1" style="--d:.65s" d="M775 714Q745 718 718 712"/>
+        <path class="s2-d" pathLength="1" style="--d:.7s" d="M825 714Q855 718 882 712"/>
+      </g>
+    </g>
+    
+    <g data-a="250">
+      <path class="s2-d" pathLength="1" d="M800 690V470" stroke="#123A2C" stroke-width="7"/>
+      <g class="s2-glow"><path d="M800 688V474" fill="none" stroke="#2BC46F" stroke-width="7" stroke-linecap="round" style="filter:drop-shadow(0 0 10px rgba(43,196,111,.85))"/></g>
+    </g>
+    
+    <g class="s2-lv">
+      <g data-a="700" stroke="#123A2C" stroke-width="2.5">
+        <path class="s2-d" pathLength="1" style="--d:0s" d="M800 470V292"/>
+        <path class="s2-d" pathLength="1" style="--d:.05s" d="M800 560Q760 522 690 500"/>
+        <path class="s2-d" pathLength="1" style="--d:.08s" d="M800 545Q850 512 915 492"/>
+        <path class="s2-d" pathLength="1" style="--d:.12s" d="M800 470Q768 420 700 390"/>
+        <path class="s2-d" pathLength="1" style="--d:.15s" d="M800 470Q838 420 905 385"/>
+        <path class="s2-d" pathLength="1" style="--d:.25s" d="M800 385Q772 335 735 290"/>
+        <path class="s2-d" pathLength="1" style="--d:.28s" d="M800 385Q832 335 870 290"/>
+        <path class="s2-d" pathLength="1" style="--d:.35s" d="M759 425Q690 402 640 430"/>
+        <path class="s2-d" pathLength="1" style="--d:.38s" d="M845 425Q918 404 962 430"/>
+      </g>
+      <g data-a="1100" id="s2-dots"></g>
+    </g>
+    
+    <g data-f="1"><path class="s2-ld" pathLength="1" d="M500 600H788"/><circle cx="800" cy="600" r="7" fill="#fff" stroke="#123A2C" stroke-width="3"/></g>
+    <g data-f="2"><path class="s2-ld" pathLength="1" d="M888 290H1060"/></g>
+    <g data-f="2"><path class="s2-ld o" pathLength="1" d="M982 430H1060"/></g>
+    <g data-f="2"><path class="s2-ld" pathLength="1" d="M940 548H1060"/></g>
+  </svg>
+
+  <i class="s2-k s2-k1" data-f="1"></i><i class="s2-k s2-k2" data-f="2"></i>
+
+  <div class="s2-tx s2-cx" data-f="1">
+    <div class="s2-tag"><i></i>幹と根っこ</div>
+    <h4>Codex</h4>
+    <div class="s2-two">
+      <div>やりたいことは、<em>そのまま話す</em></div>
+      <div>困ったら、<em>まずAIに聞く</em></div>
+    </div>
+  </div>
+  <div class="s2-tx s2-sk" data-f="2"><div class="s2-tag"><i></i>第2回</div><h4>Skill</h4><p>よく頼むことを、覚えさせる</p></div>
+  <div class="s2-tx s2-ag" data-f="2"><div class="s2-tag"><i></i>今日</div><h4>エージェント</h4><p>仕事を分けて、同時に進める</p></div>
+  <div class="s2-tx s2-ot" data-f="2">ほかにも、いろいろ</div>
+  <div class="s2-tx s2-end" data-f="3"><small>やりたいことがある人 × Codex</small><b>＝ 鬼に<em>金棒</em></b></div>
+
+  <aside class="note">ここまで例を見てきましたが、いちばん伝えたいことを、1本の木で表します。
+（クリック）まず、幹と根っこ。これがCodexです。やりたいことがあれば、そのまま話す。困ったら、まずAIに聞く。主意さえあれば、話すだけで、Codexがかたちにしてくれます。毎回のワークショップは、ぜんぶここから始まります。
+（クリック）そして、葉っぱ。第2回で学んだ、よく頼むことを覚えさせる「Skill」。今日学ぶ、仕事を分けて同時に進める「エージェント」。ほかにも、いろいろあります。葉っぱは、これからも増えていきます。くわしくはサイトに載っています。
+（クリック）やりたいことがある人が、Codexを持つ。まさに、鬼に金棒です。
+【中文】12/8 稿 S2「线条树」：只用细线和圆点画的几何树，没有土、草、卡通树冠。进页线条从下往上描出来、叶子的点一颗颗亮起。点 1 叶子变淡、树干发绿光，左边排「幹と根っこ／Codex」和两句话；点 2 叶子亮回，右边三行字用细线连到各自的点：Skill（绿大点）、エージェント（橙点，一圈圈波纹）、ほかにも（空心小圆）；点 3 地平线下居中一句「鬼に金棒」。</aside>
+</section>
+
+<script>
+(function(){
+  const box=document.getElementById('s2-dots');if(!box)return;
+  const NS='http://www.w3.org/2000/svg';
+  const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par.appendChild(e);return e};
+  let sd=31;const rnd=()=>{sd=(sd*9301+49297)%233280;return sd/233280};
+  const PAL=['#123A2C','#1F9D57','#2BC46F','#8FD3A8'];
+  const CX=800,CY=400,RR=182;
+  // 枝の先（x,y,r,色）。s＝Skill、a＝エージェント
+  const E=[[690,500,10,1],[915,492,10,2],[700,390,12,0],[905,385,11,1],[800,292,13,1],[735,290,10,2],[870,290,15,'s'],[640,430,9,2],[962,430,16,'a']];
+  const dots=[];
+  E.forEach(([x,y,r,c])=>{
+    dots.push([x,y,r,c,true]);
+    const n=c==='s'||c==='a'?2:4;
+    for(let k=0;k<n;k++){
+      const a=rnd()*Math.PI*2,d=(c==='s'||c==='a'?30:16)+rnd()*20;
+      const px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;
+      if(Math.hypot(px-CX,py-CY)>RR)continue;
+      if(dots.some(q=>Math.hypot(q[0]-px,q[1]-py)<q[2]+12))continue;
+      dots.push([px,py,3+rnd()*4,Math.floor(rnd()*4),false])}
+  });
+  dots.forEach(([x,y,r,c,main],i)=>{
+    const d=(Math.hypot(x-CX,y-560)/900+rnd()*.15).toFixed(2);
+    if(c==='a'){
+      mk('circle',{cx:x,cy:y,r,class:'s2-pulse'},box);
+      mk('circle',{cx:x,cy:y,r,fill:'#E8590C',class:'s2-dot',style:'--d:'+d+'s'},box);return}
+    if(c==='s'){mk('circle',{cx:x,cy:y,r,fill:'#1F9D57',class:'s2-dot',style:'--d:'+d+'s'},box);return}
+    const g=mk('g',{class:main?'':'s2-br',style:'animation-delay:-'+(rnd()*4).toFixed(2)+'s'},box);
+    mk('circle',{cx:x.toFixed(1),cy:y.toFixed(1),r:r.toFixed(1),fill:PAL[c],class:'s2-dot',style:'--d:'+d+'s'},g)});
+  // 輪郭を丸く：小さな点で円の中を満たす
+  for(let t=0;t<900&&dots.length<95;t++){
+    const a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*RR,px=CX+Math.cos(a)*rr,py=CY+Math.sin(a)*rr*.96;
+    if(py>548)continue;
+    if(dots.some(q=>Math.hypot(q[0]-px,q[1]-py)<q[2]+13))continue;
+    const r=2.5+rnd()*3.5,c=rnd()<.55?3:(rnd()<.6?2:1);dots.push([px,py,r,c,false]);
+    const g=mk('g',{class:'s2-br',style:'animation-delay:-'+(rnd()*4).toFixed(2)+'s'},box);
+    mk('circle',{cx:px.toFixed(1),cy:py.toFixed(1),r:r.toFixed(1),fill:PAL[c],opacity:(.55+rnd()*.4).toFixed(2),class:'s2-dot',style:'--d:'+(Math.hypot(px-CX,py-560)/900+.2+rnd()*.2).toFixed(2)+'s'},g)}
+  // ほかにも：空いている丸
+  [[930,548,8],[986,352,7],[618,344,7],[668,556,6],[760,236,6]].forEach(([x,y,r],i)=>
+    mk('circle',{cx:x,cy:y,r,fill:'none',stroke:'#1F9D57','stroke-width':2,class:'s2-dot',style:'--d:'+(1+i*.08).toFixed(2)+'s'},box));
 })();
 </script>
 
@@ -690,54 +1110,17 @@ Codexが授業を1つずつ開いて、課題と締め切りを読んで、最�
     <div class="ag-nw" data-a="2300" style="left:760px;top:180px"><div class="ag-note ag-b" style="--r:3deg;animation-delay:-4.9s"><i class="ic" data-i="users"></i>当日の役割分担</div></div>
     <div class="ag-nw" data-a="2600" style="left:1090px;top:230px"><div class="ag-note ag-p" style="--r:-2deg;animation-delay:-5.6s"><i class="ic" data-i="check"></i>最後のチェック</div></div>
   </div>
-  <div class="bar" data-f="1">今日のテーマ：エージェントと、サブエージェントの使い方</div>
+  <div class="bar" data-f="1">この仕事、AIに分けて任せられたら？</div>
   <aside class="note">【A1 开场，约 1 分钟】便签会自己一张张冒出来。讲完再点一下出底部横条。
 この前の駒場祭、お店を出した人はいますか？（手を挙げてもらう）
 準備って、ポスターに値段に宣伝に…やることがたくさんありますよね。
-こういう「やることが多い仕事」は、まるごとAIに任せられます。といっても、1つずつ順番にやらせるだけではありません。今日は、もっと効率よく任せる方法として、「エージェント」と「サブエージェント」の使い方を学びます。</aside>
+（クリック）こういう「やることが多い仕事」を、AIに分けて任せられたらどうでしょう。今日はそのための「エージェント」と「サブエージェント」です。まず、エージェントとは何かから見ていきます。
+【中文】12/8：横条改成一个问题，接到 ① エージェントとは。原来的 a2（ChatGPT 和 Codex）和おさらい第 1 页重复，挪到 _不用的页/30-agent-a2-1208抜いた.html。</aside>
 </section>
 
-<section class="sl bgG" id="a2" data-title="ChatGPTとCodex">
-  <div class="glowbg"></div>
-  <div class="lab">エージェントとは</div>
-  <div class="h1">ChatGPTとCodex、何が違う？</div>
-  <div class="card ag-col" style="left:96px" data-f="1">
-    <h3>ChatGPT<small>チャット：1回聞いたら、1回答える</small></h3>
-    <div class="ag-chat" id="ag-chat"></div>
-    <div class="ag-foot">次にやることは、毎回あなたが考えて頼む</div>
-  </div>
-  <div class="card ag-col" style="left:820px" data-f="2">
-    <h3>Codex<small>エージェント：ゴールを渡すと、自分でくり返す</small></h3>
-    <div class="ag-ring" style="left:192px;top:140px;transform:scale(.78);transform-origin:top center">
-      <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" fill="none" stroke="#123A2C" stroke-width="4" stroke-dasharray="10 9"/></svg>
-      <div class="ag-rot"><div class="ag-dot"></div></div>
-      <div class="ag-c"><i class="ic" data-i="agent"></i></div>
-      <div class="ag-rl" style="left:150px;top:30px;transform:translate(-50%,-50%)">考える</div>
-      <div class="ag-rl" style="left:254px;top:210px;transform:translate(-30%,-50%);animation-delay:1.5s">動く</div>
-      <div class="ag-rl" style="left:46px;top:210px;transform:translate(-70%,-50%);animation-delay:3s">確かめる</div>
-    </div>
-    <div class="ag-foot">終わるまで、自分で回してくれる</div>
-  </div>
-  <div class="bar" data-f="3">Codexは、それ自体がエージェントです</div>
-  <aside class="note">【A2 ChatGPT 和 Codex 的差别，约 1.5 分钟】12/3 按俊博的顺序改：先讲 ChatGPT 和 Codex 本来就不一样，Codex 本身就是 agent。点 1 下出左、2 下出右、3 下出底部横条。
-まず、ChatGPTとCodexの違いです。
-（クリック）ふだんのChatGPTのチャットは、1回聞いたら1回答えてくれます。でも、次に何をするかは、毎回こちらが考えて頼みます。
-（クリック）Codexは、ゴールだけ渡せば、自分で考えて、手を動かして、できたかどうか確かめる。これを、終わるまでくり返してくれます。
-（クリック）つまり、Codexは、それ自体がエージェントなんです。</aside>
-</section>
 
-<script>
-/* A2 左：チャットが1往復ずつ進む（あなたが毎回指示する感じ） */
-(function(){
-  const LOG=[['u','ポスターの案を出して'],['a','案を3つ出しました'],['u','じゃあ、次は値段を考えて'],['a','値段の案です'],['u','次は、サイトも作って'],['a','サイトを作りました'],['u','次は…']];
-  let t=null,i=0;
-  function step(){const box=document.getElementById('ag-chat');if(!box)return;
-    if(i>=LOG.length){box.innerHTML='';i=0}
-    const [w,s]=LOG[i++];const d=document.createElement('div');d.className='ag-m '+w;d.textContent=s;box.appendChild(d);
-    while(box.children.length>3)box.removeChild(box.firstChild)}
-  SLIDE_HOOKS.a2={enter(){clearInterval(t);i=0;document.getElementById('ag-chat').innerHTML='';step();t=setInterval(step,1500)},leave(){clearInterval(t)}};
-})();
-</script>
+
+
 
 
 <style>
@@ -767,13 +1150,80 @@ Codexが授業を1つずつ開いて、課題と締め切りを読んで、最�
 .ak-q{font-size:34px;font-weight:800;line-height:1}
 @keyframes akSw{0%,40%{transform:scale(1.08);box-shadow:0 0 0 9px rgba(31,157,87,.18);border-color:#1F9D57}50%,100%{transform:scale(1);box-shadow:none;border-color:#D4EEDD}}
 
+/* A2b：ChatGPT（1回で終わり）vs Codex（輪が回る） */
+.ak-g{left:96px;top:228px;width:452px;height:452px;padding:24px 28px}
+.ak-gh,.ak-ch{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;white-space:nowrap}
+.ak-gh .icb,.ak-ch .icb{width:56px;height:56px;border-radius:16px}.ak-gh .icb .ic,.ak-ch .icb .ic{width:30px;height:30px}
+.ak-gh .icb{background:#F1EFE9;color:#55535F}
+.ak-ch .icb{background:#123A2C;color:#fff}
+.ak-ch small{font-size:21px;font-weight:700;color:#1F9D57;margin-left:6px}
+.ak-gq{margin:22px 0 0 auto;width:fit-content;padding:12px 20px;border-radius:22px 22px 6px 22px;background:#1F9D57;color:#fff;font-size:22px;font-weight:700;opacity:0}
+.ak-ga{display:flex;gap:10px;align-items:center;margin-top:14px;opacity:0}
+.ak-ga .icb{width:44px;height:44px;border-radius:14px;background:#F1EFE9;color:#55535F}.ak-ga .icb .ic{width:24px;height:24px}
+.ak-ga p{padding:12px 20px;border-radius:22px 22px 22px 6px;background:#F1EFE9;font-size:22px;font-weight:700;white-space:nowrap}
+.ak-ge{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:18px;font-size:20px;font-weight:700;color:#8C8A80;opacity:0}
+.ak-ge .ic{width:24px;height:24px}
+/* 12/8 夜（俊博）：会話は1回だけ流して止める。1行ずつ、ゆっくり。左のChatGPTが終わってから、右のCodex */
+@keyframes akIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#a2b.active .ak-gq{animation:akIn 1s ease .8s both}
+#a2b.active .ak-ga{animation:akIn 1s ease 3s both}
+#a2b.active .ak-ge{animation:akIn 1s ease 5.2s both}
+#a2b.active .ak-fq .ak-gq{animation-delay:7.4s}
+#a2b.active .ak-fq .ak-ga{animation-delay:9.6s}
+#a2b.active .ak-fq .ak-ge{animation-delay:11.8s}
+body.ov #a2b .ak-gq,body.ov #a2b .ak-ga,body.ov #a2b .ak-ge{opacity:1}
+@keyframes akG1{0%,4%{opacity:0;transform:translateY(10px)}12%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes akG2{0%,26%{opacity:0;transform:translateY(10px)}34%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+@keyframes akG3{0%,50%{opacity:0}58%,88%{opacity:1}96%,100%{opacity:0}}
+.ak-gf{position:absolute;left:28px;right:28px;bottom:24px;padding-top:16px;border-top:2px solid #ECEAE3}
+.ak-gf b{display:block;font-size:28px;white-space:nowrap}
+.ak-gf small{display:block;font-size:20px;font-weight:700;color:#55535F;margin-top:4px}
+.ak-vs{position:absolute;left:552px;top:420px;width:64px;height:64px;margin-left:-4px;border-radius:50%;background:#123A2C;color:#fff;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 0 6px rgba(255,255,255,.8)}
+#a2b .ak-l{left:612px;top:228px;width:892px;height:452px}
+#a2b .ak-ch{position:absolute;left:30px;top:22px}
+#a2b .ak-l .ag-ring{left:30px;top:96px}
+#a2b .ak-steps{position:absolute;left:366px;top:86px;right:30px}
+#a2b .ak-st{padding:8px 20px;margin-bottom:8px}
+#a2b .ak-st b{font-size:26px}
+#a2b .ak-st small{font-size:20px}
+.ak-stops{position:absolute;left:366px;right:30px;top:384px;height:56px;display:flex;align-items:center;gap:14px}
+.ak-stops>b{font-size:21px;color:#55535F;white-space:nowrap}
+#a2b .ak-stop{font-size:20px;gap:10px}
+#a2b .ak-stop>span{width:52px;height:52px}
+#a2b .ak-stop>span .ic{width:28px;height:28px}
+#a2b .ak-q{font-size:28px}
+
+/* A2b 12/8 夜：Codex 側は、最初は「見た目はChatGPTと同じ」→ 点1で裏返すと輪が見える */
+#a2b .ak-l{perspective:2000px;overflow:hidden}
+.ak-fc,.ak-bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ak-fc{transform:none;transition:transform .42s cubic-bezier(.55,0,.8,.3)}
+.ak-bk{transform:rotateY(-90deg);transition:transform .42s cubic-bezier(.55,0,.8,.3)}
+#a2b:has(.ak-k1.shown) .ak-fc{transform:rotateY(90deg);transition:transform .42s cubic-bezier(.55,0,.8,.3)}
+#a2b:has(.ak-k1.shown) .ak-bk{transform:none;transition:transform .5s cubic-bezier(.2,.75,.3,1.1) .42s}
+.ak-k{position:absolute;width:0;height:0;overflow:hidden}
+.ak-fq{position:absolute;left:30px;right:30px;top:110px}
+.ak-fq .ak-gq{margin-right:20px;font-size:24px}
+.ak-fq .ak-ga{margin-left:20px}
+.ak-fq .ak-ga .icb{background:#123A2C;color:#fff}
+.ak-fq .ak-ga p{font-size:24px}
+.ak-fq .ak-ge{font-size:22px}
+.ak-same{position:absolute;left:30px;right:30px;bottom:24px;padding-top:16px;border-top:2px solid #ECEAE3;display:flex;align-items:baseline;gap:16px}
+.ak-same b{font-size:28px;white-space:nowrap}
+.ak-same small{font-size:20px;font-weight:700;color:#55535F;white-space:nowrap}
+.ak-flip{position:absolute;right:30px;top:30px;display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:#F1EFE9;color:#55535F;font-size:19px;font-weight:700;white-space:nowrap}
+.ak-flip .ic{width:22px;height:22px}
+.ak-bk .ak-flip{background:#EAF7EF;color:#1F9D57}
+body.ov #a2b .ak-fc,body.list #a2b .ak-fc{display:none}
+body.ov #a2b .ak-bk,body.list #a2b .ak-bk{transform:none}
+
 /* A2c */
 .ac-c{left:96px;top:228px;width:1408px;height:452px}
 .ac-c > svg{position:absolute;inset:0;width:1408px;height:452px}
-.ac-main{position:absolute;left:150px;top:166px;width:120px;height:120px;border-radius:32px;background:#123A2C;color:#fff;display:flex;align-items:center;justify-content:center;animation:breathe 3s ease-in-out infinite}
+.ac-main{position:absolute;left:300px;top:166px;width:120px;height:120px;border-radius:32px;background:#123A2C;color:#fff;display:flex;align-items:center;justify-content:center;animation:breathe 3s ease-in-out infinite}
 .ac-main .ic{width:64px;height:64px}
-.ac-ml{position:absolute;left:120px;top:300px;width:180px;text-align:center;font-size:24px;font-weight:700;white-space:nowrap}
-.ac-head{position:absolute;left:110px;top:346px;width:200px;text-align:center;font-size:19px;font-weight:700;color:#1F9D57;background:#EAF7EF;border-radius:12px;padding:6px 0;white-space:nowrap}
+.ac-ml{position:absolute;left:260px;top:296px;width:200px;text-align:center;font-size:24px;font-weight:700;white-space:nowrap;line-height:1.2}
+.ac-ml small{display:block;font-size:17px;font-weight:700;color:#55535F}
+.ac-head{position:absolute;left:260px;top:366px;width:200px;text-align:center;font-size:19px;font-weight:700;color:#1F9D57;background:#EAF7EF;border-radius:12px;padding:6px 0;white-space:nowrap}
 .ac-sub{position:absolute;left:700px;width:96px;height:96px}
 .ac-sub > svg{position:absolute;inset:0;width:96px;height:96px}
 .ac-sub .ac-rot{position:absolute;inset:0;animation:spin 3.2s linear infinite}
@@ -786,57 +1236,83 @@ Codexが授業を1つずつ開いて、課題と締め切りを読んで、最�
 .ac-memo::before{content:"";position:absolute;left:11px;right:11px;top:17px;height:3px;background:#C9B66A;box-shadow:0 11px 0 #C9B66A,0 22px 0 #C9B66A}
 .ac-m1{top:35px;transform:rotate(5deg)}.ac-m2{top:193px;transform:rotate(-4deg)}.ac-m3{top:351px;transform:rotate(3deg)}
 .ac-lb{position:absolute;font-size:22px;font-weight:700;white-space:nowrap;padding:6px 14px;border-radius:10px}
-.ac-out{left:420px;top:96px;color:#123A2C;background:#fff;border:2px solid #D4EEDD}
-.ac-back{left:430px;top:318px;color:#fff;background:#1F9D57}
+.ac-out{left:500px;top:104px;color:#123A2C;background:#fff;border:2px solid #D4EEDD}
+.ac-back{left:500px;top:318px;color:#fff;background:#1F9D57}
 .ac-tx{position:absolute;left:940px;width:430px}
 .ac-tx b{display:block;font-size:30px;line-height:1.35}
 .ac-tx small{display:block;font-size:22px;color:#55535F;font-weight:600;margin-top:6px;line-height:1.45}
 .ac-t1{top:70px}.ac-t2{top:250px}
 .ac-bk path{opacity:0;transition:opacity .7s}
+.ac-go{opacity:0;transition:opacity .6s}
+#a2c:has(.ac-s1.shown) .ac-go{opacity:1}
+.ac-you{position:absolute;left:44px;top:178px;width:96px;height:96px;border-radius:50%;background:#fff;border:3px solid #123A2C;color:#123A2C;display:flex;align-items:center;justify-content:center}
+.ac-you .ic{width:50px;height:50px}
+.ac-yl{position:absolute;left:32px;top:290px;width:120px;text-align:center;font-size:24px;font-weight:700;white-space:nowrap}
+.ac-say{position:absolute;left:26px;top:52px;padding:10px 18px;border-radius:16px 16px 16px 4px;background:#EAF7EF;color:#123A2C;font-size:21px;font-weight:800;white-space:nowrap}
+.ac-say em{font-style:normal;color:#1F9D57}
+.ac-ans{position:absolute;left:24px;top:366px;padding:6px 14px;border-radius:12px;background:#FFF3C4;color:#7A5B00;font-size:19px;font-weight:700;white-space:nowrap}
 .ac-c.ac-on3 .ac-bk path{opacity:1}
 </style>
 
-<section class="sl bgG" id="a2b" data-title="Codexの中で回っているもの">
+<section class="sl bgG" id="a2b" data-title="ChatGPTとCodex：動き方の違い">
   <div class="glowbg"></div>
   <div class="lab">エージェントとは</div>
-  <div class="h1">Codexの中で、ずっと回っているもの</div>
-  <div class="card ak-l" data-a="300">
-    <div class="ag-ring">
-      <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" fill="none" stroke="#123A2C" stroke-width="4" stroke-dasharray="10 9"/></svg>
-      <div class="ag-rot"><div class="ag-dot"></div></div>
-      <div class="ag-c"><i class="ic" data-i="agent"></i></div>
-      <div class="ag-rl" style="left:150px;top:30px;transform:translate(-50%,-50%)">考える</div>
-      <div class="ag-rl" style="left:254px;top:210px;transform:translate(-50%,-50%);animation-delay:1.5s">動く</div>
-      <div class="ag-rl" style="left:46px;top:210px;transform:translate(-50%,-50%);animation-delay:3s">確かめる</div>
+  <div class="h1">ChatGPTとCodex、動き方が違う</div>
+
+  <div class="card ak-g" data-a="300">
+    <div class="ak-gh"><span class="icb"><i class="ic" data-i="chat"></i></span>ふだんのChatGPT</div>
+    <div class="ak-gq">レポートの構成を考えて</div>
+    <div class="ak-ga"><span class="icb"><i class="ic" data-i="chat"></i></span><p>こんな構成はどうでしょう</p></div>
+    <div class="ak-ge"><i class="ic" data-i="check"></i>ここで、おわり</div>
+    <div class="ak-gf"><b>1回聞いたら、1回答える</b><small>次の一歩は、自分で決める</small></div>
+  </div>
+  <div class="ak-vs" data-a="500">VS</div>
+
+  <div class="card ak-l" data-a="700">
+    
+    <div class="ak-fc">
+      <div class="ak-ch"><span class="icb"><i class="ic" data-i="agent"></i></span>Codex</div>
+      <span class="ak-flip"><i class="ic" data-i="eye"></i>見た目</span>
+      <div class="ak-fq">
+        <div class="ak-gq">レポートの構成を考えて</div>
+        <div class="ak-ga"><span class="icb"><i class="ic" data-i="agent"></i></span><p>構成を考えて、下書きもまとめました</p></div>
+        <div class="ak-ge"><i class="ic" data-i="check"></i>ここで、おわり…？</div>
+      </div>
+      <div class="ak-same"><b>見た目は、ChatGPTと同じ</b><small>1回言うと、1回返ってくる</small></div>
     </div>
-    <div class="ak-steps">
-      <div class="ak-st"><b>考える</b><small>次に、何をするか決める</small></div>
-      <div class="ak-st"><b>動く</b><small>道具を使って、手を動かす</small></div>
-      <div class="ak-st"><b>確かめる</b><small>結果を見て、だめならやり直す</small></div>
+    
+    <div class="ak-bk">
+      <div class="ak-ch"><span class="icb"><i class="ic" data-i="agent"></i></span>Codex<small>じつは裏で、ずっと回っている</small></div>
+      <span class="ak-flip"><i class="ic" data-i="loop"></i>裏がわ</span>
+      <div class="ag-ring">
+        <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="120" fill="none" stroke="#123A2C" stroke-width="4" stroke-dasharray="10 9"/></svg>
+        <div class="ag-rot"><div class="ag-dot"></div></div>
+        <div class="ag-c"><i class="ic" data-i="agent"></i></div>
+        <div class="ag-rl" style="left:150px;top:30px;transform:translate(-50%,-50%)">考える</div>
+        <div class="ag-rl" style="left:254px;top:210px;transform:translate(-50%,-50%);animation-delay:1.5s">動く</div>
+        <div class="ag-rl" style="left:46px;top:210px;transform:translate(-50%,-50%);animation-delay:3s">確かめる</div>
+      </div>
+      <div class="ak-steps">
+        <div class="ak-st"><b>考える</b><small>次に、どの道具を使うか決める</small></div>
+        <div class="ak-st"><b>動く</b><small>ファイル・ブラウザ・アプリを使う</small></div>
+        <div class="ak-st"><b>確かめる</b><small>できていなければ、もう一度</small></div>
+      </div>
+      <div class="ak-stops" data-f="2"><b>止まるのは</b>
+        <div class="ak-stop"><span><i class="ic" data-i="check"></i></span>終わった</div>
+        <div class="ak-stop"><span><b class="ak-q">?</b></span>聞きたいことがある</div>
+      </div>
     </div>
   </div>
-  <div class="card ak-r" style="top:228px" data-f="1">
-    <div class="ak-hd"><div class="icb"><i class="ic" data-i="laptop"></i></div><h3>道具を使う</h3></div>
-    <div class="ak-row">
-      <div class="ak-tool"><span><i class="ic" data-i="folder"></i></span>ファイル</div>
-      <div class="ak-tool"><span><i class="ic" data-i="search"></i></span>ブラウザ</div>
-      <div class="ak-tool"><span><i class="ic" data-i="app"></i></span>アプリ</div>
-    </div>
-  </div>
-  <div class="card ak-r" style="top:466px" data-f="2">
-    <div class="ak-hd"><div class="icb"><i class="ic" data-i="clock"></i></div><h3>止まるのは、2つのときだけ</h3></div>
-    <div class="ak-row">
-      <div class="ak-stop"><span><i class="ic" data-i="check"></i></span>終わった</div>
-      <div class="ak-stop"><span><b class="ak-q">?</b></span>聞きたいことがある</div>
-    </div>
-  </div>
-  <div class="bar" data-f="3">これがエージェント。でも、それだけじゃありません</div>
-  <aside class="note">【A2b Codex 里面一直在转的循环，约 1.5 分钟】12/3 新加。左边圆环和右边三行同步亮（考える→動く→確かめる，4.5 秒一圈）。点 1 下出「道具」，2 下出「停的两个时候」，3 下出横条。
-Codexを使ったことがある人は、少し複雑なことを頼んでも、最後までやってくれた経験があると思います。はじめての人も、このあと見てもらえばわかります。
-そのとき、裏ではずっとこの輪が回っています。考えて、動いて、確かめる。だめだったら、また考えて、やり直す。
-（クリック）動くときは、道具を使います。ファイルを開いたり、ブラウザで調べたり、アプリを動かしたり。
-（クリック）止まるのは、2つのときだけです。終わったときと、あなたに聞きたいことがあるとき。
-（クリック）これがエージェントです。でも、それだけじゃありません。</aside>
+  <i class="ak-k ak-k1" data-f="1"></i>
+  <div class="bar" data-f="3">これを、エージェントと呼びます</div>
+  <aside class="note">【A2b ChatGPTとCodexの動き方、約 1.5 分】
+では、エージェントとは何か。Codexをはじめて使う人もいると思うので、いっしょに聞いてください。
+左が、ふだんのChatGPTです。1回聞いたら、1回答えて、そこでおわり。
+右がCodexです。使ってみると、見た目はChatGPTと同じです。こちらが1つ言うと、1つ返ってくる。ちょっと賢くなって、できることが増えただけ。そう感じるかもしれません。
+（クリック）でも、じつは裏では、ずっとこの輪が回っています。考える。動く。ファイルを開いたり、ブラウザで調べたり、アプリを動かしたり。そして確かめる。できていなければ、また考えて、もう一度。
+（クリック）止まるのは、2つのときだけです。頼んだことが、ぜんぶ終わったとき。それと、途中であなたに聞きたいことがあるとき。
+（クリック）こうして、自分で輪を回し続けて、終わったときか、聞きたいときだけ止まる。これを、エージェントと呼びます。
+【中文】12/8 晚第 3 版（俊博的讲法）：左边 ChatGPT 问一次答一次就结束（12/8 夜改成只播一遍、一句一句慢慢出：左边先播，播完右边 Codex 再播同样的一遍，然后停住）。右边 Codex 进页时是「正面」：也是问一句答一句的聊天，底下写「見た目は、ChatGPTと同じ」，最后一行「ここで、おわり…？」留个悬念。点 1 下右边整块翻过去（翻牌），背面是 考える→動く→確かめる 一直在转的圈和三行说明，标题旁写「じつは裏で、ずっと回っている」。点 2 下出「止まるのは：終わった／聞きたいことがある」。点 3 下横条「これを、エージェントと呼びます」。</aside>
 </section>
 
 <section class="sl bgG" id="a2c" data-title="サブエージェント">
@@ -845,38 +1321,52 @@ Codexを使ったことがある人は、少し複雑なことを頼んでも、
   <div class="h1">さらに、助っ人を呼べる</div>
   <div class="card ac-c" id="acCard" data-a="300">
     <svg viewBox="0 0 1408 452">
-      <path class="ln" d="M270 216 C470 216 520 68 700 68" style="stroke-width:3;opacity:.5"/>
-      <path class="ln" d="M270 226 L700 226" style="stroke-width:3;opacity:.5"/>
-      <path class="ln" d="M270 236 C470 236 520 384 700 384" style="stroke-width:3;opacity:.5"/>
-      <path class="fl" d="M270 216 C470 216 520 68 700 68" style="stroke-width:10"/>
-      <path class="fl" d="M270 226 L700 226" style="stroke-width:10;animation-delay:-.7s"/>
-      <path class="fl" d="M270 236 C470 236 520 384 700 384" style="stroke-width:10;animation-delay:-1.4s"/>
+      
+      <path class="ln" d="M140 214 L300 214" style="stroke-width:3;opacity:.5"/>
+      <path class="fl" d="M140 214 L300 214" style="stroke-width:10"/>
+      <g class="ac-go">
+        <path class="ln" d="M420 216 C560 216 580 68 700 68" style="stroke-width:3;opacity:.5"/>
+        <path class="ln" d="M420 226 L700 226" style="stroke-width:3;opacity:.5"/>
+        <path class="ln" d="M420 236 C560 236 580 384 700 384" style="stroke-width:3;opacity:.5"/>
+        <path class="fl" d="M420 216 C560 216 580 68 700 68" style="stroke-width:10"/>
+        <path class="fl" d="M420 226 L700 226" style="stroke-width:10;animation-delay:-.7s"/>
+        <path class="fl" d="M420 236 C560 236 580 384 700 384" style="stroke-width:10;animation-delay:-1.4s"/>
+      </g>
       <g class="ac-bk">
-        <path d="M700 84 C540 84 470 250 270 250" fill="none" stroke="#1F9D57" stroke-width="3" stroke-dasharray="8 8"/>
-        <path d="M700 400 C540 400 470 262 270 262" fill="none" stroke="#1F9D57" stroke-width="3" stroke-dasharray="8 8"/>
-        <path class="fl" d="M700 84 C540 84 470 250 270 250" style="stroke-width:10;stroke:#F2B632;animation-delay:-.4s"/>
-        <path class="fl" d="M700 400 C540 400 470 262 270 262" style="stroke-width:10;stroke:#F2B632;animation-delay:-1.5s"/>
+        <path d="M700 84 C580 84 560 250 420 250" fill="none" stroke="#1F9D57" stroke-width="3" stroke-dasharray="8 8"/>
+        <path d="M700 400 C580 400 560 262 420 262" fill="none" stroke="#1F9D57" stroke-width="3" stroke-dasharray="8 8"/>
+        <path d="M300 242 L140 242" fill="none" stroke="#1F9D57" stroke-width="3" stroke-dasharray="8 8"/>
+        <path class="fl" d="M700 84 C580 84 560 250 420 250" style="stroke-width:10;stroke:#F2B632;animation-delay:-.4s"/>
+        <path class="fl" d="M700 400 C580 400 560 262 420 262" style="stroke-width:10;stroke:#F2B632;animation-delay:-1.5s"/>
+        <path class="fl" d="M300 242 L140 242" style="stroke-width:10;stroke:#F2B632;animation-delay:-.9s"/>
       </g>
     </svg>
+    <div class="ac-say">話すのは、<em>いつものCodex（メイン）</em>だけ</div>
+    <div class="ac-you"><i class="ic" data-i="user"></i></div>
+    <div class="ac-yl">あなた</div>
+    <div class="ac-ans" data-f="3">答えは、1つにまとめて</div>
     <div class="ac-main"><i class="ic" data-i="agent"></i></div>
-    <div class="ac-ml">メイン</div>
+    <div class="ac-ml">メイン<small>いつものCodex</small></div>
     <div class="ac-head" data-f="3">頭の中は、すっきり</div>
-    <div class="ac-lb ac-out">仕事を渡す</div>
+    <div class="ac-lb ac-out" data-f="1">仕事を渡す</div>
     <div class="ac-lb ac-back" data-f="3">結果だけ返す</div>
     <div class="ac-sub ac-s1" data-f="1"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#123A2C" stroke-width="3" stroke-dasharray="6 6"/></svg><div class="ac-rot"><div class="ac-dot"></div></div><div class="ac-in"><i class="ic" data-i="agent"></i></div></div>
     <div class="ac-sub ac-s2" data-f="1"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#123A2C" stroke-width="3" stroke-dasharray="6 6"/></svg><div class="ac-rot"><div class="ac-dot"></div></div><div class="ac-in"><i class="ic" data-i="agent"></i></div></div>
     <div class="ac-sub ac-s3" data-f="1"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="40" fill="none" stroke="#123A2C" stroke-width="3" stroke-dasharray="6 6"/></svg><div class="ac-rot"><div class="ac-dot"></div></div><div class="ac-in"><i class="ic" data-i="agent"></i></div></div>
     <div class="ac-memo ac-m1" data-f="2"></div><div class="ac-memo ac-m2" data-f="2"></div><div class="ac-memo ac-m3" data-f="2"></div>
-    <div class="ac-tx ac-t1" data-f="1"><b>サブエージェント</b><small>メインが呼ぶ助っ人。<br>助っ人も、中で輪が回っている</small></div>
+    <div class="ac-tx ac-t1" data-f="1"><b>サブエージェント</b><small>メインが、自分で呼ぶ助っ人。<br>助っ人も、中で輪が回っている</small></div>
     <div class="ac-tx ac-t2" data-f="2"><b>それぞれ、自分のメモで作業</b><small>細かいことは、助っ人のメモに残る。<br>メインには、結果だけ返す</small></div>
   </div>
   <div class="bar" data-f="4">だから、長い仕事や、たくさん読む仕事も任せられる</div>
-  <aside class="note">【A2c 子 agent，约 1.5 分钟】12/3 新加。进页出主 agent，线上的亮点往右流（交活）。点 1 下出三个子 agent（每个里面也有小圆环在转）和右边第一段；2 下出三张便签和第二段；3 下出往回流的黄色亮点「結果だけ返す」和主 agent 下面的「頭の中は、すっきり」；4 下出横条。
-（クリック）Codexは、助っ人を呼べます。これがサブエージェントです。助っ人も、それぞれ中で同じ輪が回っています。
+  <aside class="note">【A2c サブエージェント、約 1.5 分】
+ここまでの話が、エージェントです。じつはエージェントには、「メイン」と「サブ」があります。
+「メイン」といっても、新しいものではありません。みなさんがいつも話しかけているCodex、それがメインです。あなたが話すのは、このメインだけです。
+（クリック）メインは、仕事が大きいと、自分で助っ人を呼んで、仕事を分けて渡します。これがサブエージェントです。こちらから呼ぶ必要はありません。いつも通り話しかけるだけで、メインが自分で子分を出してくれます。助っ人の中でも、同じ輪が回っています。
 （クリック）助っ人は、それぞれ自分のメモで作業します。細かいことは、助っ人のメモに残ります。
-（クリック）メインに返ってくるのは、結果だけ。だから、メインの頭の中はすっきりしたままです。
+（クリック）メインに返ってくるのは、結果だけ。だからメインの頭の中はすっきりしたまま。そしてあなたには、メインが1つにまとめた答えが返ってきます。
 （クリック）だから、長い仕事や、たくさん読む仕事も任せられます。
-じゃあ、駒場祭の準備を頼むと、中で何が起きるのか、見てみましょう。</aside>
+じゃあ、駒場祭の準備を頼むと、中で何が起きるのか、見てみましょう。
+【中文】12/8 晚第 3 版（俊博：大家不知道 Main 是什么）：最左边加「あなた」（线条人形），只有一根线连到メイン，上面写「話すのは、いつものCodex（メイン）だけ」；メイン用和上一页同一个机器人，底下小字「いつものCodex」。进页只有 あなた→メイン。点 1 下メイン自己派出三个助っ人（线、「仕事を渡す」、右边第一段）；点 2 下三张便签和第二段；点 3 下黄点往回流「結果だけ返す」，再从メイン流回あなた，あなた下面出「答えは、1つにまとめて」，メイン下面出「頭の中は、すっきり」；点 4 下横条。讲法：你只管跟它说，它自己会去叫小弟。</aside>
 </section>
 
 <script>
@@ -890,6 +1380,7 @@ Codexを使ったことがある人は、少し複雑なことを頼んでも、
 
 <section class="sl anim" id="a3" data-title="学園祭アニメ（6段＋クイズ）">
   <iframe src="anim.html?embed" title="学園祭アニメ"></iframe>
+  <span class="tag-tmp" style="left:96px;bottom:70px;z-index:5;font-size:18px">もし駒場祭で使ったら（イメージ）</span>
   <aside class="note">【A3 学园祭动画，7 下（6 步＋1 道クイズ），约 5 分钟】12/4 俊博定：去掉原第 7 步「会社みたいに」；结果一律先交回主 agent，再由主 agent 交给下一个係（官方说明：子 agent 把结果交回主 agent；子 agent 之间不直接传，讲成「ふつうは」）。第 3 步前不问，直接讲；第 4 步前出クイズ，大家举手，下一下揭晓 B。
 1 たとえば、「駒場祭でクレープ屋をやりたい。準備を手伝って」と、ひとこと頼みます。
 2 すると、メインのエージェントが、まず質問して、計画を立てます。ここが「考える」ところです。
@@ -1100,7 +1591,7 @@ Codexを使ったことがある人は、少し複雑なことを頼んでも、
       <div class="vs-ck"><span class="vs-ag g"><i class="ic" data-i="pen"></i></span><span class="vs-ar"></span><span class="vs-ag y"><i class="ic" data-i="check"></i></span>別の人：気づきやすい</div></div>
   </div>
 
-  <div class="vs-ft" data-f="4">分けるかどうかは、ひとこと頼むだけ<small>そのかわり、使う量は増えます</small></div>
+  <div class="vs-ft" data-f="4">使える場面では、どんどん分けてもらおう<small>頼むのは「分けて進めて」のひとことだけ</small></div>
   <aside class="note">【A9 一个 agent 对多个子 agent，约 1.5 分钟】12/4 俊博定：这页挪到学园祭例子和段取り之后（先看流程，再讲好处），每条先指回刚才的例子，再用「论文 5 篇」说明。12/3 原意：说清「只跟一个 agent 说」和「让它派几个子 agent」差在哪。表头进页自动出；点 1、2、3 下各出一行，第 4 下出底部横条。
 速さ（12/3 俊博改）：这一行一出来就开始走，左右同一个速度。右边 5 条（每条和左边一格一样长）同时伸，约 2.2 秒满，出「ほぼ同時に、完了」；同时左边一条进度条从空白一格一格连着往前伸，左边右上随进度显示「1本目→まだ2本目…まだ5本目」（右边完了以后都是红字），约 11 秒才走到头，出「やっと、完了」。14 秒一轮。
 メインの頭：左边红条几乎满，右边绿条只有四分之一。
@@ -1109,7 +1600,7 @@ Codexを使ったことがある人は、少し複雑なことを頼んでも、
 （クリック）まず速さ。さっき、ポスターとサイトを同時に作れたのと同じです。1人だと、1本ずつ順番に読むので、5本ぶん待ちます。分けると、5本が同時に終わります。
 （クリック）次に、メインの頭。さっきの係も、それぞれ自分の机で作業していました。1人で5本の全文を読むと、頭の中がいっぱいになって、あとの話を忘れやすくなります。分けると、メインには要点だけが返ってくるので、すっきりしたまま全体を考えられます。
 （クリック）そして、確かめる。さっきのチェック係です。自分で書いたものを自分で見ると、見落としやすい。別のチェック係に見てもらうと、まちがいに気づきやすくなります。
-（クリック）分けるかどうかは、ひとこと頼むだけです。そのかわり、使う量は増えるので、小さい仕事は1人で十分です。
+（クリック）だから、使える場面では、どんどん分けてもらいましょう。頼むのは「分けて進めて」のひとことだけです。（小さい仕事なら、1人で十分です。分けると、使う量は少し増えます。）
 では、どんな仕事なら分けたほうがいいのか、見ていきます。</aside>
 </section>
 
@@ -1260,6 +1751,12 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
 .rp-m.a{align-self:flex-start;background:#123A2C;color:#fff;border-bottom-left-radius:4px}
 .rp-m.u.big{font-size:21px;line-height:1.55}
 .rp-k{color:#123A2C;font-weight:800;background:linear-gradient(transparent 62%,#9FDDB7 62%)}
+/* 12/9：最初はふだんの頼み方だけ。クリック1で、サブエージェント用のひとことが足される */
+.rp-add{display:block;max-height:0;opacity:0;overflow:hidden;transition:max-height .7s ease,opacity .6s ease .2s,margin .7s ease}
+.rp-add.shown{max-height:170px;opacity:1;margin-top:8px}
+.rp-plus{display:table;font-style:normal;font-size:15px;font-weight:800;color:#fff;background:#1F9D57;border-radius:999px;padding:2px 12px;margin-bottom:4px;line-height:1.5}
+.rp-chat.all .rp-plus{font-size:9px;padding:0 7px;margin-bottom:2px}
+.rp-chat.all .rp-add.shown{margin-top:3px}
 /* サブエージェントなしの比較（1回目のときだけ） */
 .rp-solo{position:absolute;left:26px;right:26px;top:468px;height:128px;border-radius:18px;background:#F7F6F1;border:2px dashed #CFCBBF}
 .rp-solo > b{position:absolute;left:20px;top:12px;font-size:19px;color:#55535F;white-space:nowrap}
@@ -1424,21 +1921,21 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
 
 <section class="sl bgG" id="a8" data-title="レポートを頼むと">
   <div class="glowbg"></div>
-  <div class="lab">実際に頼むと</div>
+  <div class="lab">実際の頼み方</div>
   <div class="h1">調べて、レポートにまとめてもらう</div>
 
   <div class="card rp-chat">
     <div class="rp-ch"><div class="icb"><i class="ic" data-i="chat"></i></div>Codex<small>授業の課題は、その授業のルールに従って</small></div>
     <div class="rp-log">
-      <div class="rp-m u big" data-a="400">睡眠と成績の関係を調べて、<br>授業の発表用のレポートにまとめて。<br>論文を5本、<b class="rp-k">サブエージェントに<br>1本ずつ読ませて</b>、<b class="rp-k">くらべてから書いて</b>。<br>最後に、<b class="rp-k">別の人に確かめさせて</b>。</div>
-      <div class="rp-m a" data-f="1">わかりました。計画を立てました</div>
-      <div class="rp-m a" data-f="2">5人のサブエージェントに、<br>1本ずつ渡しました</div>
-      <div class="rp-m a" data-f="3">要点がそろいました。<br>くらべて、骨組みを作りました</div>
-      <div class="rp-m a" data-f="4">次は3人で、1節ずつ書きます</div>
-      <div class="rp-m a" data-f="5">3人の下書きがそろいました。<br>1本にまとめて、チェック係に渡します</div>
-      <div class="rp-m a" data-f="6">チェック係が、見つからない論文を<br>1本見つけました。直します</div>
-      <div class="rp-m a" data-f="7">別の論文に差しかえて、<br>もう一度見てもらいました。問題なしです</div>
-      <div class="rp-m a" data-f="8">できました。出典の一覧もつけています</div>
+      <div class="rp-m u big" data-a="400">睡眠と成績の関係を調べて、<br>授業の発表用のレポートにまとめて。<br>論文は5本読んで。<span class="rp-add" data-f="1"><em class="rp-plus">＋ ひとこと足す</em><b class="rp-k">読むのは、サブエージェント5人で1本ずつ。</b><br><b class="rp-k">書くのは、3人で1節ずつ。</b><br>最後に、<b class="rp-k">別の1人に確かめさせて</b>。</span></div>
+      <div class="rp-m a" data-f="2">わかりました。計画を立てました</div>
+      <div class="rp-m a" data-f="3">5人のサブエージェントに、<br>1本ずつ渡しました</div>
+      <div class="rp-m a" data-f="4">要点がそろいました。<br>くらべて、骨組みを作りました</div>
+      <div class="rp-m a" data-f="5">次は3人で、1節ずつ書きます</div>
+      <div class="rp-m a" data-f="6">3人の下書きがそろいました。<br>1本にまとめて、チェック係に渡します</div>
+      <div class="rp-m a" data-f="7">チェック係が、見つからない論文を<br>1本見つけました。直します</div>
+      <div class="rp-m a" data-f="8">別の論文に差しかえて、<br>もう一度見てもらいました。問題なしです</div>
+      <div class="rp-m a" data-f="9">できました。出典の一覧もつけています</div>
     </div>
     <div class="rp-only">話しかけたのは、<br>最初の1回だけ</div>
   </div>
@@ -1544,7 +2041,7 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
     <div class="rp-g rp-g9">
       <div class="rp-qz">
         <div class="ql">クイズ　手を挙げてください</div>
-        <div class="qt">最初のひとことで、<br>サブエージェントは何人動いた？</div>
+        <div class="qt">頼んでから、レポートが届くまでに、<br>サブエージェントは全部で何人参加した？</div>
         <div class="qo"><b>A</b>1人</div>
         <div class="qo"><b>B</b>5人</div>
         <div class="qo c"><b>C</b>9人<em>正解</em></div>
@@ -1555,8 +2052,8 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
     <div class="rp-cnt"><i class="ic" data-i="users"></i>サブエージェントが何人動くか、数えながら見てください</div>
   </div>
 
-  <span class="rp-steps"><i data-f="1"></i><i data-f="2"></i><i data-f="3"></i><i data-f="4"></i><i data-f="5"></i><i data-f="6"></i><i data-f="7"></i><i data-f="8"></i><i data-f="9"></i><i data-f="10"></i></span>
-  <aside class="note">【A8 报告实际怎么派，约 5 分钟】12/4 俊博定：中间加「下書きが戻る→メインが1本にまとめる」；开头提醒数人数，最后出クイズ（何人动了），再把左边整段对话缩成一屏，第一句发亮「話しかけたのは、最初の1回だけ」。进页出第一句请求，右下出「何人動くか、数えながら見てください」；之后点 10 下：
+  <span class="rp-steps"><i data-f="2"></i><i data-f="3"></i><i data-f="4"></i><i data-f="5"></i><i data-f="6"></i><i data-f="7"></i><i data-f="8"></i><i data-f="9"></i><i data-f="10"></i><i data-f="11"></i></span>
+  <aside class="note">【A8 报告实际怎么派，约 5 分钟】12/4 俊博定：中间加「下書きが戻る→メインが1本にまとめる」；开头提醒数人数，最后出クイズ（何人动了），再把左边整段对话缩成一屏，第一句发亮「話しかけたのは、最初の1回だけ」。进页出第一句请求，右下出「何人動くか、数えながら見てください」；之后点 11 下（12/9 俊博定：进页只出平常会说的那句「…論文は5本読んで」，第 1 下补上分工那句「＋ ひとこと足す」，下面原来的 ①〜⑩ 各往后挪一下）：
 ① 主 agent 出计划
 ② 第 1 批：5 个子 agent 各读一篇，各自的小条先后变满（B 最快约 6.7 秒，C 最慢约 10 秒）；下面「サブエージェントなし」一个人一篇一篇读，约 10 秒时出红字「こっちは、まだ1本目」。
 ③ 要点沿黄线流回主 agent，出比较表和骨架
@@ -1565,11 +2062,12 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
 ⑥ 第 3 批（往）：主 agent 交给检查员，检查员一条一条看：「出典」出红 ✕；红线退回主 agent「論文Dが見つからない → メインへ」，「メインが直しています…」
 ⑦ 第 3 批（返）：「直しました。もう一度見て」，检查员重新看，三条都打勾，「問題なし」
 ⑧ 报告交给你，「1回で終わらない」
-⑨ クイズ：最初のひとことで、サブエージェントは何人動いた？ A 1人／B 5人／C 9人，大家举手
+⑨ クイズ（12/9 改问法）：頼んでから、レポートが届くまでに、サブエージェントは全部で何人参加した？ A 1人／B 5人／C 9人，大家举手
 ⑩ 正解 C：「読む5人＋書く3人＋チェック1人＝9人」；左边对话缩小、全部看得到，第一句发亮。
 最後に、もう少しリアルな例です。頼み方も、そのまま見てください。
-「睡眠と成績の関係を調べて、授業の発表用のレポートにまとめて。論文を5本、サブエージェントに1本ずつ読ませて、くらべてから書いて。最後に、別の人に確かめさせて」。
-色がついているところがポイントです。何人に、何を分けて、最後にだれが確かめるか。
+まず、ふだんならこう頼みますよね。「睡眠と成績の関係を調べて、授業の発表用のレポートにまとめて。論文は5本読んで」。みなさんも、こういう頼み方は一度はしたことがあると思います。
+（クリック）サブエージェントを使いたいときは、ここにひとこと足すだけです。「読むのは、サブエージェント5人で1本ずつ。書くのは、3人で1節ずつ。最後に、別の1人に確かめさせて」。
+何人に、何を分けて、最後にだれが確かめるか。足すのは、これだけです。
 それから、サブエージェントが何人動くか、数えながら見てください。あとでクイズにします。
 （クリック）メインは、まず計画を立てます。
 （クリック）1回目。5人のサブエージェントに、論文A〜Eを1本ずつ読んでもらいます。下は、サブエージェントなしで1人に頼んだ場合です。5人はもうすぐ読み終わるのに、1人だと、まだ1本目です。単純に計算すると、5倍の時間がかかります。
@@ -1579,7 +2077,7 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
 （クリック）3回目。メインは、まとめたレポートをチェック係に渡します。チェック係は1つずつ確かめていきます。……出典のところで、論文Dが見つかりませんでした。AIは、ないはずの論文を書いてしまうことがあるんです。チェック係はメインに報告して、メインが直します。
 （クリック）直したら、もう一度チェック係へ。今度は全部OK。「問題なし」がメインに返ってきます。
 （クリック）できあがったら、あなたに返ってきます。1回で終わりじゃなくて、分けて、集めて、また分ける。
-（クリック）ではクイズです。最初のひとことで、サブエージェントは何人動いたでしょう。A、1人。B、5人。C、9人。
+（クリック）ではクイズです。わたしがひとこと頼んでから、できたレポートが届くまでに、サブエージェントは全部で何人参加したでしょう。A、1人。B、5人。C、9人。
 （クリック）正解はC、9人。読む人が5人、書く人が3人、チェック係が1人です。
 そして、左を見てください。わたしが話しかけたのは、最初の1回だけ。あとは全部、メインのエージェントがやってくれました。
 授業の課題で使うときは、その授業のルールに従ってくださいね。</aside>
@@ -1711,6 +2209,45 @@ document.querySelectorAll('svg.au-d').forEach(svg=>{const q=+svg.dataset.n>=5;ag
 ここからは、Studio Sessionです。作りたいものを、自由に作る時間です。
 作り始める前に、右のQRから、もう一度チェックインをお願いします。入場のときとは別のチェックインなので、必ずお願いします。
 中文：入场、Studio Session、退场一共要扫三次，上面的进度条标着现在是第 2 次。扫完再点下一页「作ってみよう」。</aside>
+</section>
+
+
+<style>
+.wk-sub{position:absolute;left:96px;top:214px}
+.wk-mq{position:absolute;left:0;right:0;top:300px;height:470px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.wk-tr{position:absolute;left:0;top:10px;display:flex;gap:36px;width:max-content;animation:wk-mq 28s linear infinite}
+@keyframes wk-mq{to{transform:translateX(-3744px)}}
+.wk-wc{position:relative;flex:none;width:588px;height:440px;padding:14px;background:#fff;border-radius:30px;box-shadow:0 10px 30px rgba(18,58,44,.10)}
+.wk-wc img{display:block;width:560px;height:350px;border-radius:18px;object-fit:cover;box-shadow:inset 0 0 0 1px #E6E4DD}
+.wk-wc div{margin-top:20px;padding:0 10px;font-size:30px;font-weight:700}
+</style>
+
+<section class="sl bgG" id="works" data-title="みんなの作品">
+  <div class="glowbg"></div>
+  <div class="lab">みんなも作った</div>
+  <div class="h1">参加した人も、その場で作れた</div>
+  <div class="sub wk-sub">第1回・第2回で作られたもの。ほかの作品は、サイトで見られます</div>
+
+  <div class="wk-mq" data-a="300">
+    <div class="wk-tr">
+      <div class="wk-wc"><img src="img/orbit-1.webp" alt=""><div>Orbit</div></div>
+      <div class="wk-wc"><img src="img/game-1.webp" alt=""><div>おみーの大冒険</div></div>
+      <div class="wk-wc"><img src="img/kotonoha-1.webp" alt=""><div>言の葉</div></div>
+      <div class="wk-wc"><img src="img/minpo-1.webp" alt=""><div>民法の学び</div></div>
+      <div class="wk-wc"><img src="img/kyoyo-1.webp" alt=""><div>教養区分 二次対策室</div></div>
+      <div class="wk-wc"><img src="img/yukichi-1.webp" alt=""><div>諭吉の最後</div></div>
+      <div class="wk-wc" aria-hidden="true"><img src="img/orbit-1.webp" alt=""><div>Orbit</div></div>
+      <div class="wk-wc" aria-hidden="true"><img src="img/game-1.webp" alt=""><div>おみーの大冒険</div></div>
+      <div class="wk-wc" aria-hidden="true"><img src="img/kotonoha-1.webp" alt=""><div>言の葉</div></div>
+      <div class="wk-wc" aria-hidden="true"><img src="img/minpo-1.webp" alt=""><div>民法の学び</div></div>
+      <div class="wk-wc" aria-hidden="true"><img src="img/kyoyo-1.webp" alt=""><div>教養区分 二次対策室</div></div>
+      <div class="wk-wc" aria-hidden="true"><img src="img/yukichi-1.webp" alt=""><div>諭吉の最後</div></div>
+    </div>
+  </div>
+
+  <aside class="note">作り始める前に、少しだけ。これまでのワークショップで、参加したみなさんが作ったものです。
+ほしいものを言葉で伝えるだけで、その場で動くアプリができました。今日も、ここから45分、自由に作ってみてください。ほかの作品は、サイトで見られます。
+【中文】12/8 俊博要：「参加的人当场做」挪到「作ってみよう」前面，当作开做前的打气。作品卡一直横着滚，不用点。</aside>
 </section>
 
 
@@ -1970,7 +2507,11 @@ document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i));
 const deck=document.getElementById('deck');
 const fitEl=document.getElementById('fit');
 const slides=[...document.querySelectorAll('.sl')];
-const SECS=[[/^(uketsuke|cover|about|flow)$/,'はじまり'],[/^o-/,'前回までのおさらい'],[/^(a\d|qz$)/,'エージェント'],[/./,'作る・おわり']];
+const SECS=[[/^(uketsuke|cover|about|flow)$/,'はじまり'],[/^o-/,'前回までのおさらい'],[/^(a1|a2b|a2c|a3|a5)$/,'① エージェントとは'],[/^(a9|a6u|qz)$/,'② いつ・なぜ使う'],[/^(a8|a7)$/,'③ 実際に頼む'],[/./,'作る・おわり']];
+/* エージェントの3つのかたまり（12/8）：右上に ①②③ を出して、いまどこかを見せる */
+(function(){const B={a1:1,a2b:1,a2c:1,a3:1,a5:1,a9:2,a6u:2,qz:2,a8:3,a7:3},N=['エージェントとは','いつ・なぜ使う','実際に頼む'];
+  const st=document.createElement('style');st.textContent='.blk3{position:absolute;right:96px;top:68px;display:flex;gap:10px;z-index:7;pointer-events:none}.blk3 span{display:flex;align-items:center;gap:8px;padding:6px 16px 6px 7px;border-radius:999px;background:rgba(255,255,255,.7);color:#55535F;font-size:19px;font-weight:700;white-space:nowrap}.blk3 b{width:28px;height:28px;border-radius:50%;background:rgba(18,58,44,.18);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}.blk3 span.on{background:#123A2C;color:#fff;box-shadow:0 4px 14px rgba(18,58,44,.2)}.blk3 span.on b{background:#2BC46F}';document.head.appendChild(st);
+  document.querySelectorAll('.sl').forEach(s=>{const b=B[s.id];if(!b)return;const d=document.createElement('div');d.className='blk3';d.innerHTML=N.map((n,i)=>'<span'+(i+1===b?' class="on"':'')+'><b>'+(i+1)+'</b>'+n+'</span>').join('');s.appendChild(d)})})();
 const secOf=s=>SECS.find(([r])=>r.test(s.id))[1];
 slides.forEach((s,i)=>{s.dataset.no=i+1;
   if(!s.hasAttribute('data-nofoot')){const f=document.createElement('div');f.className='osc-ft';f.innerHTML=`<b>OpenAI</b><em>${i+1}</em>`;s.appendChild(f)}});
