@@ -100,6 +100,20 @@ window.SITE_I18N.en = {
     'The “{x}” page isn’t ready yet.',
 
   // ── イベント（content.js の 2〜4） ──
+  '2026年10月〜2027年2月':
+    'Oct 2026–Feb 2027',
+  'ショーケースの日程は、決まり次第このページに載せます。':
+    'The Showcase date will be posted here once confirmed.',
+  '1月':
+    'Jan',
+  'AIで、自分だけのシケプリを':
+    'Make your own shikepuri with AI',
+  'AIで、':
+    'With AI,',
+  '自分だけのシケプリを。':
+    'make your own shikepuri.',
+  '毎回の授業を、ひとことでまとめる':
+    'Sum up every class in one sentence',
   '2026年10月〜12月':
     'Oct–Dec 2026',
   '日程は、教室が決まり次第このページに載せます。':
@@ -154,6 +168,8 @@ window.SITE_I18N.en = {
     'Workshop 3',
   '第3回':
     'Workshop 3',
+  '第4回':
+    'Workshop 4',
   '第4回ワークショップ':
     'Workshop 4',
   '第3回の時間と場所、第4回からの日程は、決まり次第このページに載せます。':
