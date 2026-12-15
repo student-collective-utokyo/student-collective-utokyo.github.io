@@ -503,7 +503,7 @@
       document.body.setAttribute('data-lang', lang);
       start();
     }
-    script('i18n/' + lang + '.js', ready, ready);
+    script('i18n/' + lang + '.js?v=2554015', ready, ready);
   }
 
   /* ほかのページへのリンク。?demo のときは ?demo を、日本語以外のときは ?lang=… をつけたまま移動する。
